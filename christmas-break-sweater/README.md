@@ -9,6 +9,7 @@ A roomy raglan with a round neck, knitted in one piece from the neck down. It is
 - **[Written pattern](pattern.md)**: the first version, in one size, with the swatch. The click-through pattern has the newer, looser numbers.
 - **[Click-through pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/)**: one row at a time, in your own size. It starts with Nelly’s measurements; type yours over them and every stitch count changes. It remembers your row, and your numbers stay in your browser. To knit without internet, download [the file](click-through/index.html) and open it in a browser.
 - **[The sweater in 3D](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/sweater-3d/)**: turn it and try different stripes and sleeves.
+- **[Moodboard](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/moodboard/)**: the sweaters, videos and yarn behind it, with their makers.
 - **[Designs](designs/)**: the 14 stripe ideas this one was chosen from, with [their rows](designs/rows.md).
 
 **Status:** on the needles. The first version came out tight. The click-through pattern has a looser one, which has not been tried on yet.

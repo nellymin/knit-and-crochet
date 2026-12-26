@@ -10,20 +10,19 @@
 <link rel="icon" href="../site/icon.png">
 <link rel="stylesheet" href="../site/site.css">
 <style>
-section{padding:46px 0 0}
+section{padding-top:56px}
 main{padding-bottom:80px}
-h2{margin-bottom:14px}
-.first>p{margin:10px 0 24px;max-width:62ch}
-.first .btn{margin-top:22px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 44px;align-items:start}
-.txt{display:grid;gap:14px}
-.txt ul,.need{padding-left:1.15em;display:grid;gap:7px}
-.need{margin-top:20px;max-width:70ch}
-iframe{width:100%;height:min(780px,88vh);min-height:600px;border:1px solid #ddd;background:#fff;display:block}
-.cols{list-style:none;columns:2;column-gap:44px}.cols li{padding:5px 0;break-inside:avoid}
-small{font-size:.9rem;color:#5c5c5c}
-.plain{list-style:none}.plain li{padding:5px 0}
-@media(max-width:700px){.two{grid-template-columns:1fr}.cols{columns:1}section{padding-top:38px}.facts{grid-template-columns:100px 1fr;gap:7px 16px}}
+h2{margin-bottom:16px}
+.first>p{margin:12px 0 24px;max-width:62ch}
+.first .btn{margin-top:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 40px;align-items:start}
+.txt{display:grid;gap:16px}
+ul{list-style:none}
+li{padding:4px 0}
+.cols{columns:2;column-gap:40px}.cols li{break-inside:avoid}
+.need li{padding:8px 0;border-bottom:1px solid var(--line)}.need li:first-child{padding-top:0}
+iframe{width:100%;height:min(780px,88vh);min-height:600px;border:1px solid var(--line);border-radius:var(--r);display:block}
+@media(max-width:700px){.two{grid-template-columns:1fr}.cols{columns:1}section{padding-top:48px}.facts{gap:8px 16px}}
 </style>
 </head>
 <body>
@@ -35,8 +34,8 @@ small{font-size:.9rem;color:#5c5c5c}
 <h1>Christmas Break Sweater</h1>
 <p>A roomy raglan in two strands of mohair, knitted in one piece from the neck down. I’m still knitting mine, so for now the photos show the yarn and the swatch.</p>
 <div class="pair">
-<figure><img src="photos/yarn.jpg" width="1400" height="1680" alt="A beige and a blue ball of fluffy mohair yarn"><figcaption>The yarn, with its thin silver thread</figcaption></figure>
-<figure><img src="photos/swatch.jpg" width="1400" height="1680" alt="Knitted swatch that goes from beige through a mix to blue, with a measuring tape"><figcaption>My swatch on 12 mm: beige, one strand of each, blue</figcaption></figure>
+<figure><img src="photos/yarn.jpg" width="1200" height="1500" alt="A beige and a blue ball of fluffy mohair yarn"><figcaption>The yarn, with its thin silver thread</figcaption></figure>
+<figure><img src="photos/swatch.jpg" width="1200" height="1500" alt="Knitted swatch that goes from beige through a mix to blue, with a measuring tape"><figcaption>My swatch on 12 mm: beige, one strand of each, blue</figcaption></figure>
 </div>
 <a class="btn" href="click-through/">Open the pattern</a>
 </div>
@@ -69,9 +68,10 @@ small{font-size:.9rem;color:#5c5c5c}
 
 <section id="materials">
 <h2>What you need</h2>
+<div class="two">
 <div class="pair">
-<figure><img src="photos/yarn-beige.jpg" width="1100" height="825" loading="lazy" alt="Beige ball with its label, colour 883067"><figcaption><a href="https://ekilden.no/produkt/bellissima-67-lys-camel/">Beige, 67 Lys camel</a></figcaption></figure>
-<figure><img src="photos/yarn-blue.jpg" width="1100" height="825" loading="lazy" alt="Blue ball with its label, colour 883070"><figcaption><a href="https://ekilden.no/produkt/bellissima-70-chambraybla/">Blue, 70 Chambrayblå</a></figcaption></figure>
+<figure><img src="photos/yarn-beige.jpg" width="1200" height="1500" loading="lazy" alt="Beige ball with its label, colour 883067"><figcaption><a href="https://ekilden.no/produkt/bellissima-67-lys-camel/">Beige, 67 Lys camel</a></figcaption></figure>
+<figure><img src="photos/yarn-blue.jpg" width="1200" height="1500" loading="lazy" alt="Blue ball with its label, colour 883070"><figcaption><a href="https://ekilden.no/produkt/bellissima-70-chambraybla/">Blue, 70 Chambrayblå</a></figcaption></figure>
 </div>
 <ul class="need">
 <li><a href="https://permin.dk/en/knit/yarn/bellissima-by-permin">Bellissima by Permin</a>, 85% kid mohair, 50 g and about 160 m a ball. I use 3 balls of each colour. The pattern tells you how many for your size.</li>
@@ -81,6 +81,7 @@ small{font-size:.9rem;color:#5c5c5c}
 <li>Scissors, a blunt needle, a measuring tape and some smooth scrap yarn</li>
 <li>4 rubber bands or corks for the needle tips</li>
 </ul>
+</div>
 </section>
 
 <section id="stitches">
@@ -108,12 +109,11 @@ small{font-size:.9rem;color:#5c5c5c}
 </div>
 </div>
 <div>
-<h2>Sweaters I looked at</h2>
-<ul class="plain">
-<li><a href="https://mypz.nl/products/strickanleitung-basic-chunky-mohair-pullover-heliotrope-no15-de">Heliotrope No15</a> <small>MYPZ</small></li>
-<li><a href="https://mypz.nl/products/knit-pattern-mypz-basic-chunky-pullover-candy-heat-no15-eng-nl-de">Candy Heat No15</a> <small>MYPZ</small></li>
-<li><a href="https://mypz.nl/products/knitting-pattern-mypz-light-striped-mohair-pullover-lemonade-no8-eng-nl">Lemonade No8</a> <small>MYPZ</small></li>
-</ul>
+<h2>Moodboard</h2>
+<div class="txt">
+<p>The sweaters I looked at before I cast on, by <a href="https://mypz.nl/en/">MYPZ</a>, <a href="https://loopymango.com/collections/sweaters-tops-patterns/products/top-down-sweater-pattern-mohair-so-soft">Loopy Mango</a> and <a href="https://www.youtube.com/@handmadebyflorence">handmade by florence</a>, with my yarn and swatch.</p>
+<p><a href="moodboard/">See the moodboard</a></p>
+</div>
 </div>
 </section>
 </main>

@@ -40,7 +40,7 @@ const at = () => idx(st.cur), isDone = () => st.cur === 'fin';
 function change(fn) { fn(); st.at = Date.now(); rebuild(); local(); }
 
 // ---------- drawing
-const ball = (x, k, n) => { const c = k === 's' ? ['#BBAA97', '#6F6148'] : ['#6A7AB0', '#333F6B'], r = 18; let o = `<circle cx="${x}" cy="20" r="${r}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/>`; for (const a of [-.5, 0, .5]) o += `<path d="M${x - r * .8} ${20 + a * r}q${r * .8} ${-r * .45} ${r * 1.6} 0" fill="none" stroke="${c[1]}" stroke-width="1.1" opacity=".55"/>`; return o + `<circle cx="${x}" cy="20" r="9" fill="#fff" stroke="${c[1]}" stroke-width="1.2"/><text x="${x}" y="24.600" text-anchor="middle" font-size="13" font-weight="600" fill="#23284A" font-family="Rubik,sans-serif">${n || ''}</text>`; };
+const ball = (x, k, n) => PIC.ball(x, 20, k, n, 18);
 const word = ([k, n]) => (k === 's' ? 'beige' : 'blue') + (n ? ' ' + n : '');
 function yarnRow(s) {
   if (!s.yarn && !s.needle) return '';
@@ -58,21 +58,11 @@ function sweater(i) {
   $('sw').querySelector('#ndl').innerHTML = (L || []).map(q => `<path class="nd" d="${SW.pathOf(q)}"/>`).join('');
 }
 const list = (t, a) => a && a.length ? (t === 'ol' ? '<ol class="st">' : '<ul class="li">') + a.map(x => `<li>${x}</li>`).join('') + `</${t}>` : '';
-// the words and numbers on the pictures, for this size: [x, y, text, size, colour, weight]
-function words(k) {
-  const Z = C.Z, R = '#C2432C', I = '#23284A', G = '#23804A', M = n => [[400, 80, `Back ${n} stitches rest on the cable`, 32, I, 400], [400, 550, `Front ${n} stitches: knit these now`, 34, I, 600]];
-  return ({
-    split: [[80, 56, Z.s + ' on', 32, G, 600], [80, 94, 'scrap yarn', 29, G, 600], [716, 56, Z.s + ' on', 32, G, 600], [716, 94, 'scrap yarn', 29, G, 600], [106, 392, Z.u + ' new', 32, R, 600], [106, 430, 'stitches', 32, R, 600], [694, 392, Z.u + ' new', 32, R, 600], [694, 430, 'stitches', 32, R, 600], [400, 392, `${Z.b} back + ${Z.b} front`, 34, I, 600], [400, 432, `${Z.b} + ${Z.u} + ${Z.b} + ${Z.u} = ${Z.body}`, 32, I, 400]],
-    magic: M(Z.arm / 2), magicneck: M((C.neck === 'rib' ? Z.rib : Z.flat) / 2),
-    neck: [[400, 245, Z.flat + ' loops', 34, R, 600], [400, 282, 'all the way round', 31, R, 400]], neckrib: [[400, 235, Z.rib + ' loops', 34, R, 600], [400, 274, '3 rounds of rib', 27, R, 400]],
-    join: [[400, 1112, `Row 6: ${Z.gap} new stitches close it`, 35, R, 600]], balls: [[204, 206, 'top part and', 26, '#5D6078', 400], [204, 238, 'neck edge', 26, '#5D6078', 400]]
-  }[k] || []).map(([x, y, t, z, c, w]) => `<text x="${x}" y="${y}" font-size="${z}" fill="${c}" font-weight="${w}" text-anchor="middle" font-family="Rubik,sans-serif">${t}</text>`).join('');
-}
-const art = k => `<svg viewBox="0 0 800 ${TALL[k]}" role="img" aria-label="${ALT[k]}"><image href="${IMG[k]}" width="800" height="${TALL[k]}"/>${words(k)}</svg>`;
-const pic = k => IMG[k] ? `<figure><button data-z="${k}" aria-label="Enlarge: ${ALT[k]}">${art(k)}</button></figure>` : '';
+const art = k => { const p = PIC.make(k, C); return p ? `<svg class="dr" viewBox="0 0 800 ${p.h}" role="img" aria-label="${ALT[k]}">${p.svg}</svg>` : `<img src="${IMG[k]}" width="1200" height="1500" alt="${ALT[k]}">`; };
+const pic = k => `<figure${IMG[k] ? ' class="ph"' : ''}><button data-z="${k}" aria-label="Enlarge: ${ALT[k]}">${art(k)}</button></figure>`;
 
 // ---------- measurements
-const MS = [['around', 1, '#C2415B', 'Around shoulders and arms', 'At the widest point, arms hanging down'], ['arm', 2, '#A85E12', 'Around the upper arm', 'At the fullest part, muscle tight'], ['loop', 3, '#A8402B', 'Shoulder loop', 'From the armpit, up over the shoulder and back to the armpit'], ['reach', 4, '#53629A', 'Neck to wrist', 'From the middle of the back neck, over the shoulder'], ['length', 5, '#6B4A94', 'Sweater length', 'From the shoulder by the neck, down to where it should end']];
+const MS = [['around', 1, 'Around shoulders and arms', 'At the widest point, arms hanging down'], ['arm', 2, 'Around the upper arm', 'At the fullest part, muscle tight'], ['loop', 3, 'Shoulder loop', 'From the armpit, up over the shoulder and back to the armpit'], ['reach', 4, 'Neck to wrist', 'From the middle of the back neck, over the shoulder'], ['length', 5, 'Sweater length', 'From the shoulder by the neck, down to where it should end']];
 const FITN = { close: 'A bit closer', loose: 'Loose', extra: 'Extra roomy' };
 const field = (k, tag, name, hint, unit, off) => `<div class="mz">${tag}<label for="m-${k}">${name}<small>${hint}</small></label><span><input id="m-${k}" data-m="${k}" type="text" inputmode="decimal" autocomplete="off" value="${st.m[k] || ''}"${off}>${unit}</span></div>`;
 function outcome(m) {
@@ -85,8 +75,8 @@ function sizeStep() {
   let o = `<h2 class="q">${mine ? 'Your measurements' : 'Nelly’s measurements'}</h2>`;
   if (!lock) o += `<div class="who"><button data-w="nelly" aria-pressed="${!mine}">Nelly’s</button><button data-w="mine" aria-pressed="${mine}">Mine</button></div>`;
   o += `<p class="lead">${lock ? 'You are already knitting this size, so it is locked. To change it, start again from the beginning, under Help.' : mine ? 'The whole pattern now follows these numbers.' : 'This is the size Nelly is knitting. Type over any number, and the whole pattern changes to fit you.'}</p>` + pic('measure') + '<div class="ms">';
-  for (const [k, n, c, name, hint] of MS) { o += field(k, `<i style="background:${c}">${n}</i>`, name, hint, 'cm', off); if (k === 'loop') o += `<div class="mz tip"><b>Don’t skip number 3</b>Nelly’s first top part was planned without it. At round 21 it was tight and only just reached the armpit. If you have broad or muscular shoulders, this number matters most.</div>`; }
-  o += `</div><p style="margin-top:16px;font-weight:600;font-size:18px">How should it fit?</p><div class="fit">${Object.keys(FITN).map(k => `<button data-fit="${k}" aria-pressed="${st.m.fit === k}"${off}>${FITN[k]}</button>`).join('')}</div>`;
+  for (const [k, n, name, hint] of MS) { o += field(k, `<i>${n}</i>`, name, hint, 'cm', off); if (k === 'loop') o += `<div class="mz tip"><b>Don’t skip number 3</b>Nelly’s first top part was planned without it. At round 21 it was tight and only just reached the armpit. If you have broad or muscular shoulders, this number matters most.</div>`; }
+  o += `</div><p class="hd">How should it fit?</p><div class="fit">${Object.keys(FITN).map(k => `<button data-fit="${k}" aria-pressed="${st.m.fit === k}"${off}>${FITN[k]}</button>`).join('')}</div>`;
   const odd = st.m.wide || st.m.st !== NELLY.st || st.m.rows !== NELLY.rows;
   o += `<details${odd ? ' open' : ''}><summary>Your swatch, and wider hips or belly</summary><p>On 12 mm needles with two strands, Nelly gets 7 stitches and 9 rows in 10 cm. If your swatch is different, type yours.</p>${field('st', '<span></span>', 'Stitches in 10 cm', 'Count across, over 10 cm', '', off)}${field('rows', '<span></span>', 'Rows in 10 cm', 'Count down one column of V stitches', '', off)}${field('wide', '<span></span>', 'Widest part of your body', 'Only if your chest, belly or hips are wider than number 1', 'cm', off)}</details>`;
   return o + `<div id="res">${outcome(st.m)}</div><p class="after">The sizes are calculated. Nobody has finished a sweater with them yet, so you try it on before the sleeves come off. Your numbers stay in this browser.</p>` + (S[at() + 1] && !lock ? `<p class="nx">Next: <b>${nextOf(1)}</b></p>` : '');
@@ -123,7 +113,7 @@ function body(i) {
   const same = run(i); if (same > 1 && i === at()) o += `<p class="after"><b>${same} rounds like this in a row.</b> Tap once after each one.</p>`;
   for (const [k, op] of s.pics || []) if (op) o += pic(k);
   for (const [k, op] of s.pics || []) if (!op) o += `<details><summary>Picture: ${ALT[k].charAt(0).toLowerCase() + ALT[k].slice(1)}</summary>${pic(k)}</details>`;
-  if (s.vid && s.vid.length) o += `<p class="vid">${s.vid.map(k => `<a href="${V[k][0]}" target="_blank" rel="noopener">${V[k][1]}</a>`).join('<br>')}<br><span style="color:var(--soft)">Tutorials on other sites. They need internet.</span></p>`;
+  if (s.vid && s.vid.length) o += `<p class="vid">${s.vid.map(k => `<a href="${V[k][0]}" target="_blank" rel="noopener">${V[k][1]}</a>`).join('<br>')}<br><small>Tutorials on other sites. They need internet.</small></p>`;
   const n = st.notes[s.id] || '';
   o += `<details${n || s.kind === 'try' ? ' open' : ''}><summary>${n ? 'Your note' : 'Add a note'}</summary><textarea id="note" aria-label="Your note" placeholder="${s.kind === 'try' ? 'How does it fit?' : 'Anything to remember'}">${esc(n)}</textarea></details>`;
   if (S[i + 1]) o += `<p class="nx">Next: <b>${nextOf(i + 1)}</b></p>`;
@@ -161,7 +151,7 @@ function render(top) {
   $('wn').textContent = `${rd} of ${rows.length} rows`;
   const tl = isDone() ? null : left(S, cur, st.t).map(span);
   $('tl').hidden = !tl; if (tl) { $('tc').textContent = tl[0] + ' left in chapter'; $('ts').textContent = tl[1] + ' in sweater'; }
-  const b = $('done'); b.className = pk ? 'none' : (s && s.yarn) || 'none';
+  const b = $('done'); 
   b.firstChild.textContent = pk ? 'Back to ' + nameOf(cur) : !s ? 'Finished' : s.btn || (s.kind === 'row' ? s.big + ' done' : 'Go on');
   b.disabled = !pk && !s;
   const u = $('undo'); u.lastElementChild.textContent = pk ? 'Move bookmark here' : 'Undo'; u.setAttribute('aria-label', pk ? 'Move the bookmark to this step' : 'Undo the last tap'); u.className = pk ? 'pk' : ''; u.disabled = !pk && cur === 0;

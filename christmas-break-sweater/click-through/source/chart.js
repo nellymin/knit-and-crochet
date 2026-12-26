@@ -1,6 +1,6 @@
 // Draws a row the way it hangs on the needle. You knit from right to left, so every drawing starts at the right.
 const CH = (() => {
-  const f = n => n.toFixed(1), C = { s: ['#C0AF9B', '#6F6148'], b: ['#6F80B8', '#333F6B'], r: ['#E0664C', '#8E2612'], l: ['#F0B429', '#8A5A00'], u: ['#25B3C4', '#0B5560'] }, TAG = { l: 'L', r: 'R', u: 'T' }, NEW = 'mlru';
+  const f = n => n.toFixed(1), C = { s: ['#BCAB98', '#242424'], b: ['#56669E', '#242424'], r: ['#A8402B', '#242424'], l: ['#56669E', '#242424'], u: ['#FFFFFF', '#242424'] }, TAG = { l: 'L', r: 'R', u: 'T' }, NEW = 'mlru';
   // the words of a part become single stitches: k knit, p purl, l and r make one left and right, u thumb loop, m cast on, t two knitted together
   function ops(text) {
     const o = [];
@@ -22,7 +22,7 @@ const CH = (() => {
   const room = (parts, W) => { const n = parts.reduce((a, p) => a + ops(p.text).length, 0), gaps = parts.reduce((a, p, k) => a + (k < parts.length - 1 ? p.mark ? 13 : 0 : 0), 0); return Math.min(26, (W - 46 - gaps) / n); };
   function draw(parts, W, yarn, hist, edge, mm, whole) {
     const w = room(parts, W), sw = Math.max(Math.min(1.6, w * .4), w * .3), line = w < 5 ? w * .22 : Math.min(2, w * .14) + (w < 9 ? .3 : 0), H = Math.max(Math.min(9, w * 1.5), w * .8), tall = Math.max(9, w * .62), tags = parts.some(p => /make one|thumb/.test(p.text)), high = tags && w < 11 && parts.some(p => /thumb/.test(p.text)), y0 = (whole ? 26 : 24) + (tags ? 12 : 0) + (high ? 13 : 0), top = y0 - tall, under = y0 + tall + 1;
-    const cols = y => y === 'bb' ? ['s', 's'] : y === 'mx' ? ['b', 's'] : ['b', 'b'], rows = Math.min(3, hist.length), bottom = under + H * (rows + .25);
+    const cols = y => y === 'bb' ? ['s', 's'] : y === 'mx' ? ['b', 's'] : ['b', 'b'], rows = parts.every(p => ops(p.text).every(q => q === 'm')) ? 0 : Math.min(3, hist.length), bottom = under + H * (rows + .25);
     const paint = P => ['s', 'b', 'r', 'l', 'u'].map(k => P[k] ? `<path d="${P[k]}" stroke="${C[k][1]}" stroke-width="${f(sw + line)}"/><path d="${P[k]}" stroke="${C[k][0]}" stroke-width="${f(sw)}"/>` : '').join('');
     const none = () => ({ s: '', b: '', r: '', l: '', u: '' }), layers = [none(), none(), none()], live = none();
     let cord = '', rings = '', ar = '', labels = '', x0 = W - 16;
@@ -40,14 +40,14 @@ const CH = (() => {
       }
       if (edge && N) cord += `M${f(L)} ${f(bottom)}H${f(x0)}`;
       const [a, b] = cols(yarn);
-      o.forEach((q, i) => { const x = X(i), h = q === 't' ? .4 : .3; live[TAG[q] ? q : q === 'm' ? 'u' : q === 't' ? 'r' : i % 2 ? a : b] += `M${f(x - w * .2)} ${f(under)}C${f(x - w * .5)} ${f(y0)} ${f(x - w * h)} ${f(top)} ${f(x)} ${f(top)}S${f(x + w * .5)} ${f(y0)} ${f(x + w * .2)} ${f(under)}`; if (TAG[q]) { const z = w < 11 ? 11 : 14, up = q === 'u' && high ? 13 : 0; ar += (up ? `<path d="M${f(x)} ${f(top - 3)}v-${up}" stroke="${C.u[1]}" stroke-width="1.2"/>` : '') + `<text x="${f(x)}" y="${f(top - 6 - up)}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Rubik,sans-serif" class="t${q}">${TAG[q]}</text>`; } });
-      if (p.mark) { const c = p.mark === 2 ? ['#5A1E6B', '#B565CC'] : ['#0E4A2C', '#33A56B'], e = `<ellipse cx="${f(L - 6.5)}" cy="${y0 + 3}" rx="4.500" ry="12"`; rings += `${e} stroke="${c[0]}" stroke-width="4.600"/>${e} stroke="${c[1]}" stroke-width="2.400"/>`; }
-      const txt = (x, y, t, z, b) => `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-size="${z}" font-weight="${b}" font-family="Rubik,sans-serif" fill="currentColor">${t}</text>`;
+      o.forEach((q, i) => { const x = X(i), h = q === 't' ? .4 : .3; live[TAG[q] ? q : q === 'm' ? 'u' : q === 't' ? 'r' : i % 2 ? a : b] += `M${f(x - w * .2)} ${f(under)}C${f(x - w * .5)} ${f(y0)} ${f(x - w * h)} ${f(top)} ${f(x)} ${f(top)}S${f(x + w * .5)} ${f(y0)} ${f(x + w * .2)} ${f(under)}`; if (TAG[q]) { const z = w < 11 ? 11 : 14, up = q === 'u' && high ? 13 : 0; ar += (up ? `<path d="M${f(x)} ${f(top - 3)}v-${up}" stroke="${C.u[1]}" stroke-width="1.2"/>` : '') + `<text x="${f(x)}" y="${f(top - 6 - up)}" text-anchor="middle" font-size="${z}" font-weight="600" class="t${q}">${TAG[q]}</text>`; } });
+      if (p.mark) { const c = p.mark === 2 ? ['#242424', '#A8402B'] : ['#242424', '#FFFFFF'], e = `<ellipse cx="${f(L - 6.5)}" cy="${y0 + 3}" rx="4.500" ry="12"`; rings += `${e} stroke="${c[0]}" stroke-width="4.600"/>${e} stroke="${c[1]}" stroke-width="2.400"/>`; }
+      const txt = (x, y, t, z, b) => `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-size="${z}" font-weight="${b}" fill="currentColor">${t}</text>`;
       if (whole) { const c = Math.min((x0 + L) / 2, W - 17); labels += (n * w > 24 ? `<path d="M${f(L + 2)} ${f(bottom + 5)}v4H${f(x0 - 2)}v-4" stroke="currentColor" stroke-width="1.2"/>` : '') + txt(c, bottom + 25, n, 15, 600) + (p.name ? txt(c, bottom + 40, p.name, 12, 400) : ''); }
       else if (n > 13) for (let k = 10; k <= n; k += 10) labels += `<path d="M${f(X(k - 1))} ${f(bottom + 1)}v4" stroke="currentColor" stroke-width="1.4"/>` + txt(X(k - 1), bottom + 17, k, 12, 400); // a number under every 10th stitch
       x0 = L - (p.mark && k < parts.length - 1 ? 13 : 0);
     });
-    const E = x0, last = parts[parts.length - 1].mark ? 12 : 4, y1 = Math.min(0, top - 19), y2 = whole ? bottom + 45 : bottom + (labels ? 22 : 5), nd = mm === 9 ? ['#A9B0BC', '#5B6270'] : ['#B98A58', '#7A5330'];
+    const E = x0, last = parts[parts.length - 1].mark ? 12 : 4, y1 = Math.min(0, top - 19), y2 = whole ? bottom + 45 : bottom + (labels ? 22 : 5), nd = ['#FFFFFF', '#242424'];
     const g = (cord ? `<path d="${cord}" stroke="${C.s[1]}" stroke-width="${f(sw + line)}"/><path d="${cord}" stroke="${C.s[0]}" stroke-width="${f(sw)}"/>` : '') + layers.reverse().map(paint).join('')
       + `<path d="M${W} ${y0 - 4.5}H${f(E - last)}L${f(E - last - 15)} ${y0}L${f(E - last)} ${y0 + 4.5}H${W}Z" fill="${nd[0]}" stroke="${nd[1]}"/>` + paint(live) + rings + ar + labels;
     return `<svg class="ch${whole ? ' whole' : ''}" viewBox="0 ${f(y1)} ${f(W)} ${f(y2 - y1)}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg>`;

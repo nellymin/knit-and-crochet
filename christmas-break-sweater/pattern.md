@@ -11,11 +11,11 @@ This swatch on your 12 mm needle shows how the colours look in your yarn, and it
 
 You need: a 12 mm circular needle, 2 blue balls and 2 beige balls. Always hold two strands together as one yarn.
 
-You start in beige, because the sweater also starts in beige at the neck. The picture shows the swatch twice: first as it hangs from your needle, then turned around the way you will wear it.
+You start in beige, because the sweater also starts in beige at the neck. The photo shows the swatch the way you will wear it, with the beige at the top. While you knit, it hangs from your needle the other way up.
 
 Did you already start in blue? Carry on. Turn that swatch upside down and it shows nearly the same fade, and the stitch size is the same.
 
-![The swatch on the needle, and turned around as worn](pattern-pictures/swatch-chart.png)
+<img src="photos/swatch.jpg" width="420" alt="The swatch, from beige through a mix to blue">
 
 1. With beige + beige, cast on 14 stitches. Casting on means making the first loops on the needle.
 2. Knit one row. The yarn now hangs at the left edge.
@@ -29,8 +29,6 @@ Did you already start in blue? Carry on. Turn that swatch upside down and it sho
 | 1 to 6 | beige + beige | |
 | 7 to 12 | blue + beige | drop one beige strand and add a blue one |
 | 13 to 18 | blue + blue | drop the other beige strand and add a second blue one |
-
-![Slide the stitches back instead of turning](pattern-pictures/swatch-slide.png)
 
 When you drop a strand, do not cut it. Let it hang at the left edge, still attached to its ball. Start the new strand at the right tip with a tail as long as your hand. That way your yarn stays in long pieces for the sweater.
 
@@ -77,7 +75,9 @@ One size, about EU 38 to 40, with plenty of room. All the steps use 7 stitches a
 - **Knit 2 together:** knit 2 stitches as if they were one. Gather: do that all the way round, so the sleeve narrows into the cuff.
 - **Magic loop:** a way to knit a small tube on a long needle. There is a picture in Step 4.
 
-![Cast on, bind off, float, round and marker](pattern-pictures/words.png)
+![Stitches cast on a needle](pattern-pictures/cast-on.png)
+
+![Binding off closes the edge](pattern-pictures/bind-off.png)
 
 ![A knit stitch looks like a V, a purl stitch like a bump](pattern-pictures/knit-and-purl.png)
 
@@ -139,8 +139,6 @@ Every switch is at the marker, where a round starts:
 
 The small step at the marker: in the round, a colour change leaves a little step. It sits under the arm, and the fluff hides much of it. To soften it, move the first stitch of the second round over to the right needle without knitting it, then carry on.
 
-![The step at a colour change, with and without the trick](pattern-pictures/colour-step.png)
-
 To see it: [using a slip stitch to minimise the jog](https://www.youtube.com/watch?v=IPx89DfxNAM).
 
 ## Step 2: the top part, beige
@@ -167,6 +165,8 @@ To see it: [make one right, at about 42:39](https://www.youtube.com/watch?v=wtof
 4. Row 3: purl.
 5. Row 4: in all five parts, knit 1, make one left, knit to the last stitch of the part, make one right, knit 1. Check: 52 stitches.
 6. Row 5: purl. That was the last purl row.
+
+![How to make a thumb loop](pattern-pictures/thumb-loop.png)
 
 At each marker in row 2, and in every later row or round with new stitches next to a marker, do these three things:
 
@@ -210,8 +210,6 @@ To see joining in the round: [joining without twisting](https://www.youtube.com/
 
 ## Step 3: the body
 
-![Body: when to change colours](pattern-pictures/body.png)
-
 ### Round 22: set the sleeves aside
 
 ![The sleeves wait on scrap yarn](pattern-pictures/split.png)
@@ -224,8 +222,6 @@ To see joining in the round: [joining without twisting](https://www.youtube.com/
 6. Knit the 36 front stitches. Check: 76 stitches. Take off the other markers. The round now starts under one arm.
 7. Rounds 23 and 24: knit every stitch. From here to the hem you only knit, and the stitch count stays 76.
 
-![Park stitches on scrap yarn and pick them up again](pattern-pictures/park.png)
-
 To see it: [the great underarm divide](https://elizabethsmithknits.com/2010/06/06/the-great-underarm-divide/). The pattern in it has other numbers, but the steps are the same.
 
 ### The neck edge
@@ -234,7 +230,7 @@ Cut both beige strands and leave the body on the 12 mm needle. Finish the neck n
 
 ![Where to pick up the 48 loops](pattern-pictures/neck-edge.png)
 
-1. With the 9 mm needle and beige 2 + 3, start at the back of the neck, with the outside facing you. Put the needle through the edge, wrap the yarn and pull a loop through. Pick up 48 loops all the way round. One or two more or fewer does not matter.
+1. With the 9 mm needle and beige 2 + 3, start at the back of the neck, with the outside facing you. Put the needle through the edge, wrap the yarn and pull a loop through. Pick up 48 loops all the way round: 16 at the back, 6 at each sleeve top, 6 at each side of the front, and 8 in the middle of the front. One or two more or fewer does not matter.
 2. Purl one round. This makes one flat ridge, so the edge does not roll.
 3. Bind off very loosely, with big, easy loops. Check that your head goes through. If it does not, undo the bind-off and do it more loosely.
 
@@ -250,7 +246,7 @@ The rib pulls a loose neck in and covers more of your top. It is about 3.5 cm hi
 
 ![Where to pick up the 44 loops](pattern-pictures/ribbed-neck.png)
 
-1. With the 9 mm needle and beige 2 + 3, start at the back of the neck, with the outside facing you. Pick up 44 loops as in the picture. At the back, skip 2 of the 16 stitches, not next to each other. If you end up with an odd number, pick up 1 more.
+1. With the 9 mm needle and beige 2 + 3, start at the back of the neck, with the outside facing you. Pick up 44 loops: 14 at the back, 6 at each sleeve top, 5 at each side of the front, and 8 in the middle of the front. At the back that means skipping 2 of the 16 stitches, not next to each other. If you end up with an odd number, pick up 1 more.
 2. Use magic loop, with 22 loops in front and 22 behind. Hang a marker where the round starts.
 3. Knit 3 rounds of rib: knit 1, purl 1, all the way round.
 4. Bind off very loosely, knitting the V stitches and purling the bumps. Check that your head goes through. If it does not, undo the bind-off and do it more loosely.
@@ -283,8 +279,6 @@ If you have a scale at hand, weigh blue 1 + 2 together. This is the only weighin
 Both hems are planned to hang at about 57 cm now and about 59 cm after washing. The plain hem has 3 extra rounds because the roll takes up about 3 cm. That is an estimate, so look at how much your edge curls before you bind off.
 
 ## Step 4: the first sleeve
-
-![Sleeve: when to change colours](pattern-pictures/sleeve.png)
 
 ### Put the sleeve on the needle
 
@@ -328,8 +322,6 @@ The sleeve above is 40 cm around. If you want it to puff out more, make it about
 4. Gather in one round: knit 2 together 4 times, then knit 1. Do that 4 times in total. Check: 20 stitches. The cuff stays the same.
 
 This takes about 7 g more blue for both sleeves together, and no extra beige. Knit both sleeves the same way.
-
-![Knit 2 together](pattern-pictures/knit-2-together.png)
 
 To see it: [knit 2 together](https://www.garnstudio.com/video.php?id=14&lang=en) and [binding off in rib](https://www.garnstudio.com/video.php?id=1893&lang=us).
 
