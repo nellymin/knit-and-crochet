@@ -3,7 +3,7 @@
 A neck-down raglan in two strands of mohair on 12 mm needles, beige at the top and blue at the bottom.
 You can also follow it row by row in the [click-through version](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/).
 
-**This is still the first version, and it came out tight.** It only just reached the armpit at round 21. A deeper, looser one is on the needles now, so the steps from round 22 on will change. If you have broad or muscular shoulders, measure the loop from your armpit, up over the shoulder and back, before you cast on.
+**This is still the first version, and it came out tight.** It only just reached the armpit at round 21. A deeper, looser one is on the needles now, and the click-through version already has its numbers, in your own size. If you have broad or muscular shoulders, measure the loop from your armpit, up over the shoulder and back, before you cast on.
 
 ## Step 1: knit the swatch
 

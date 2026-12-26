@@ -1,51 +1,56 @@
 {
-const $ = i => document.getElementById(i), KEY = 'sweater-rows-1';
+const $ = i => document.getElementById(i), KEY = 'sweater-rows-2';
 const esc = t => String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-const ALT = { caston: 'Stitches cast on a needle', make1: 'How to make one', thumb: 'How to make a thumb loop', marker: 'What to do at each marker', join: 'How 8 new stitches close the front of the neck', split: 'The sleeves wait on scrap yarn, the body stays on the needle', neckrib: 'Where to pick up the 44 loops', neck: 'Pick up loops all around the neck', rib: 'A knit stitch looks like a V, a purl stitch like a bump', magic: 'Magic loop with 14 stitches in front and 14 behind', magicneck: 'Magic loop with 24 stitches in front and 24 behind', bindoff: 'Binding off closes the edge', balls: 'Which two balls to hold' };
+const ALT = { caston: 'Stitches cast on a needle', make1: 'How to make one', thumb: 'How to make a thumb loop', marker: 'What to do at each marker', join: 'How new stitches close the front of the neck', split: 'The sleeves wait on scrap yarn, the body stays on the needle', neckrib: 'Where to pick up the loops', neck: 'Pick up loops all around the neck', rib: 'A knit stitch looks like a V, a purl stitch like a bump', magic: 'Magic loop: half of the stitches in front, half behind', magicneck: 'Magic loop at the neck', bindoff: 'Binding off closes the edge', balls: 'Which two balls to hold', measure: 'Where to measure', yarn: 'The beige and blue mohair', swatch: 'Nelly’s swatch, with the mixed rows in the middle', gap: 'Measure from the edge of the knitting to 2 cm below the armpit' };
 
 // ---------- saved state, kept in this browser
-const fresh = () => ({ v: 1, at: 0, cur: 'p1', ch: {}, notes: {}, t: [], last: null });
+const fresh = () => ({ v: 1, at: 0, cur: 'p0', m: { ...NELLY }, ch: {}, notes: {}, t: [], last: null });
 let st = fresh(), S = [], C = {}, view = null, edge = {}, sig = '', canStore = true;
 const okState = o => o && typeof o === 'object' && o.v === 1 && typeof o.cur === 'string';
 const clean = o => ({ ...fresh(), ...JSON.parse(JSON.stringify(o)) });
 const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ st })); canStore = true; } catch { canStore = false; } try { location.replace('#' + placeCode()); } catch {} };
 const LET = { rib6: 'r', plain: 'p', rib3: 's' }, TEL = { r: 'rib6', p: 'plain', s: 'rib3' };
-const placeCode = () => [st.cur, C.mix, C.body, LET[C.hem], C.full ? 'f' : 'n', C.sleeve, 'g', ...(C.neck === 'rib' ? ['r'] : [])].join('.');
+const FITC = { close: 'c', loose: 'l', extra: 'x' }, sizeCode = m => [m.around, m.arm, m.loop, m.reach, m.length, m.wide || 0, m.st, m.rows, FITC[m.fit]].join('_');
+const placeCode = () => [st.cur, C.top, C.mix, C.body, LET[C.hem], C.full ? 'f' : 'n', C.sleeve, C.neck === 'rib' ? 'r' : 'g'].join('-').replace(/^(s\d)-/, '$1+') + '~' + sizeCode(st.m);
+function readSize(t) {
+  const a = String(t).split('_'), fit = Object.keys(FITC).find(k => FITC[k] === a[8]), n = a.slice(0, 8).map(Number);
+  if (a.length !== 9 || !fit || n.some(x => !isFinite(x))) return null;
+  const m = { around: n[0], arm: n[1], loop: n[2], reach: n[3], length: n[4], wide: n[5], fit, st: n[6], rows: n[7] };
+  return plan(m).err ? null : m;
+}
 function readCode(t) {
-  const m = String(t).trim().toLowerCase().replace(/^#/, '').match(/^([a-z0-9-]+)\.(\d)\.(\d\d)\.([rps])\.([fn])\.(\d\d)\.([gx])(\.r)?$/);
-  if (!m) return null;
-  const ch = { mix: +m[2], body: +m[3], hem: TEL[m[4]], full: m[5] === 'f', sleeve: +m[6], neck: m[8] ? 'rib' : 'flat' };
-  if (ch.mix < M0 || ch.mix > M0 + 2 || ch.body < 42 || ch.body > 50 || ch.sleeve < 40 || ch.sleeve > 52) return null;
-  return build(ch).some(s => s.id === m[1]) || m[1] === 'fin' ? { cur: m[1], ch } : null;
+  const [p, z] = decodeURIComponent(String(t).trim().toLowerCase().replace(/^#/, '')).split('~'), m = z && readSize(z), q = p.match(/^([a-z0-9]+(?:\+[a-z0-9]+)?)-(\d+)-(\d)-(\d+)-([rps])-([fn])-(\d+)-([gr])$/);
+  if (!m || !q) return null;
+  const cur = q[1].replace('+', '-'), ch = { top: +q[2], mix: +q[3], body: +q[4], hem: TEL[q[5]], full: q[6] === 'f', sleeve: +q[7], neck: q[8] === 'r' ? 'rib' : 'flat' };
+  return build({ m, ...ch }).some(s => s.id === cur) || cur === 'fin' ? { cur, m, ch } : null;
 }
 
 // ---------- steps
 const idx = id => id === 'fin' ? S.length : S.findIndex(s => s.id === id);
 function rebuild() {
-  C = settle(st.ch);
+  C = settle({ m: st.m, ...st.ch });
   S = build(C);
-  if (/^p[2-5]$/.test(st.cur)) st.cur = 'y0'; // steps that were on the page once
-  if (/^w\d$/.test(st.cur)) st.cur = { w1: 'b22', w2: 'b25', w3: 'b' + (25 + C.mix), w4: 'c2', w5: 'c4' }[st.cur] || 's1-22';
-  if (st.cur === 's2-w6') st.cur = 's2-22';
   if (idx(st.cur) < 0) { // the row no longer exists after a changed choice: go to the choice that follows it
-    const m = st.cur.match(/^(b|s1-|s2-)(\d+)$/); st.cur = m ? (m[1] === 'b' ? (idx('b' + m[2]) < 0 && +m[2] > 44 ? 'c3' : 'c2') : m[1] === 's1-' ? 'c5' : 's2-g') : m === null && /^h\d/.test(st.cur) ? 'h99' : S[0].id;
+    const m = st.cur.match(/^(y|b|s1-|s2-)(\d+)$/), late = m && m[1] === 'b' && +m[2] > C.top + C.mix;
+    st.cur = m ? { y: 'k0', b: late ? 'c2' : 'b' + (C.top + 1), 's1-': 'c5', 's2-': 's2-g' }[m[1]] : /^h\d/.test(st.cur) ? 'h99' : /^k\d|^n2/.test(st.cur) ? 'n3' : S[0].id;
   }
+  document.querySelectorAll('[data-f=mix]').forEach(e => { e.textContent = C.top + 1; });
 }
 const at = () => idx(st.cur), isDone = () => st.cur === 'fin';
 function change(fn) { fn(); st.at = Date.now(); rebuild(); local(); }
 
 // ---------- drawing
-const ball = (x, k, n) => { const c = k === 's' ? ['#BBAA97', '#6F6148'] : ['#6A7AB0', '#333F6B'], r = 18; let o = `<circle cx="${x}" cy="20" r="${r}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/>`; for (const a of [-.5, 0, .5]) o += `<path d="M${x - r * .8} ${20 + a * r}q${r * .8} ${-r * .45} ${r * 1.6} 0" fill="none" stroke="${c[1]}" stroke-width="1.1" opacity=".55"/>`; return o + `<circle cx="${x}" cy="20" r="9" fill="#fff" stroke="${c[1]}" stroke-width="1.2"/><text x="${x}" y="24.600" text-anchor="middle" font-size="13" font-weight="600" fill="#23284A" font-family="Rubik,sans-serif">${n}</text>`; };
-const word = ([k, n]) => (k === 's' ? 'beige ' : 'blue ') + n;
+const ball = (x, k, n) => { const c = k === 's' ? ['#BBAA97', '#6F6148'] : ['#6A7AB0', '#333F6B'], r = 18; let o = `<circle cx="${x}" cy="20" r="${r}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/>`; for (const a of [-.5, 0, .5]) o += `<path d="M${x - r * .8} ${20 + a * r}q${r * .8} ${-r * .45} ${r * 1.6} 0" fill="none" stroke="${c[1]}" stroke-width="1.1" opacity=".55"/>`; return o + `<circle cx="${x}" cy="20" r="9" fill="#fff" stroke="${c[1]}" stroke-width="1.2"/><text x="${x}" y="24.600" text-anchor="middle" font-size="13" font-weight="600" fill="#23284A" font-family="Rubik,sans-serif">${n || ''}</text>`; };
+const word = ([k, n]) => (k === 's' ? 'beige' : 'blue') + (n ? ' ' + n : '');
 function yarnRow(s) {
   if (!s.yarn && !s.needle) return '';
   let o = '<div class="yarn">';
-  if (s.yarn) { const [a, b] = s.balls || YARN[s.yarn].balls; o += `<svg viewBox="0 0 80 40" width="76" height="38" aria-hidden="true">${ball(20, a[0], a[1])}${ball(60, b[0], b[1])}</svg><span>${s.sw ? '<span class="new">New: </span>' : 'Hold '}<b>${word(a)}</b> + <b>${word(b)}</b></span>`; }
+  if (s.yarn) { const [a, b] = C.Z.named ? s.balls || YARN[s.yarn].balls : YARN[s.yarn].balls.map(x => [x[0], 0]); o += `<svg viewBox="0 0 80 40" width="76" height="38" aria-hidden="true">${ball(20, a[0], a[1])}${ball(60, b[0], b[1])}</svg><span>${s.sw ? '<span class="new">New: </span>' : 'Hold '}<b>${word(a)}</b> + <b>${word(b)}</b></span>`; }
   else return '';
   return o + `<span class="nn${s.needle === 9 ? ' nine' : ''}">${s.needle} mm</span></div>`;
 }
 function sweater(i) {
-  const k = JSON.stringify([C.mix, C.body, C.hem, C.full, C.sleeve, C.neck]), el = $('sw');
+  const k = JSON.stringify([C.m, C.top, C.mix, C.body, C.hem, C.full, C.sleeve, C.neck]), el = $('sw');
   if (k !== sig) { sig = k; const D = SW.draw(S, C); edge = D.edge; el.setAttribute('viewBox', D.vb.join(' ')); el.innerHTML = D.svg; }
   const on = new Set(S.slice(0, i).map(s => s.id));
   el.querySelectorAll('.r').forEach(g => g.classList.toggle('on', on.has(g.dataset.r)));
@@ -53,13 +58,46 @@ function sweater(i) {
   $('sw').querySelector('#ndl').innerHTML = (L || []).map(q => `<path class="nd" d="${SW.pathOf(q)}"/>`).join('');
 }
 const list = (t, a) => a && a.length ? (t === 'ol' ? '<ol class="st">' : '<ul class="li">') + a.map(x => `<li>${x}</li>`).join('') + `</${t}>` : '';
-const pic = k => IMG[k] ? `<figure><button data-z="${k}" aria-label="Enlarge: ${ALT[k]}"><img src="${IMG[k]}" alt="${ALT[k]}"></button></figure>` : '';
+// the words and numbers on the pictures, for this size: [x, y, text, size, colour, weight]
+function words(k) {
+  const Z = C.Z, R = '#C2432C', I = '#23284A', G = '#23804A', M = n => [[400, 80, `Back ${n} stitches rest on the cable`, 32, I, 400], [400, 550, `Front ${n} stitches: knit these now`, 34, I, 600]];
+  return ({
+    split: [[80, 56, Z.s + ' on', 32, G, 600], [80, 94, 'scrap yarn', 29, G, 600], [716, 56, Z.s + ' on', 32, G, 600], [716, 94, 'scrap yarn', 29, G, 600], [106, 392, Z.u + ' new', 32, R, 600], [106, 430, 'stitches', 32, R, 600], [694, 392, Z.u + ' new', 32, R, 600], [694, 430, 'stitches', 32, R, 600], [400, 392, `${Z.b} back + ${Z.b} front`, 34, I, 600], [400, 432, `${Z.b} + ${Z.u} + ${Z.b} + ${Z.u} = ${Z.body}`, 32, I, 400]],
+    magic: M(Z.arm / 2), magicneck: M((C.neck === 'rib' ? Z.rib : Z.flat) / 2),
+    neck: [[400, 245, Z.flat + ' loops', 34, R, 600], [400, 282, 'all the way round', 31, R, 400]], neckrib: [[400, 235, Z.rib + ' loops', 34, R, 600], [400, 274, '3 rounds of rib', 27, R, 400]],
+    join: [[400, 1112, `Row 6: ${Z.gap} new stitches close it`, 35, R, 600]], balls: [[204, 206, 'top part and', 26, '#5D6078', 400], [204, 238, 'neck edge', 26, '#5D6078', 400]]
+  }[k] || []).map(([x, y, t, z, c, w]) => `<text x="${x}" y="${y}" font-size="${z}" fill="${c}" font-weight="${w}" text-anchor="middle" font-family="Rubik,sans-serif">${t}</text>`).join('');
+}
+const art = k => `<svg viewBox="0 0 800 ${TALL[k]}" role="img" aria-label="${ALT[k]}"><image href="${IMG[k]}" width="800" height="${TALL[k]}"/>${words(k)}</svg>`;
+const pic = k => IMG[k] ? `<figure><button data-z="${k}" aria-label="Enlarge: ${ALT[k]}">${art(k)}</button></figure>` : '';
+
+// ---------- measurements
+const MS = [['around', 1, '#C2415B', 'Around shoulders and arms', 'At the widest point, arms hanging down'], ['arm', 2, '#A85E12', 'Around the upper arm', 'At the fullest part, muscle tight'], ['loop', 3, '#A8402B', 'Shoulder loop', 'From the armpit, up over the shoulder and back to the armpit'], ['reach', 4, '#53629A', 'Neck to wrist', 'From the middle of the back neck, over the shoulder'], ['length', 5, '#6B4A94', 'Sweater length', 'From the shoulder by the neck, down to where it should end']];
+const FITN = { close: 'A bit closer', loose: 'Loose', extra: 'Extra roomy' };
+const field = (k, tag, name, hint, unit, off) => `<div class="mz">${tag}<label for="m-${k}">${name}<small>${hint}</small></label><span><input id="m-${k}" data-m="${k}" type="text" inputmode="decimal" autocomplete="off" value="${st.m[k] || ''}"${off}>${unit}</span></div>`;
+function outcome(m) {
+  const Z = plan(m); if (Z.err) return `<p class="err" role="status">${Z.err}</p>`;
+  const f = n => Math.round(n / Z.g);
+  return `<div class="out" role="status"><div>Around the body<b>${f(Z.body)} cm</b>${Z.body} stitches</div><div>Upper arm<b>${f(Z.arm)} cm</b>${Z.arm} stitches</div><div>Cast on<b>${Z.co} stitches</b>at the neck</div><div>Sleeves come off<b>after round ${Z.S}</b>when you reach the armpit</div><div>Finished length<b>${m.length} cm</b>after washing</div><div>Yarn, 160 m a ball<b>${Z.balls.s} beige, ${Z.balls.b} blue</b>${Z.named ? '' : 'keep the labels, so the shop can match them'}</div></div>`;
+}
+function sizeStep() {
+  const lock = at() > idx('y0') || isDone(), off = lock ? ' disabled' : '', mine = !isNelly(st.m);
+  let o = `<h2 class="q">${mine ? 'Your measurements' : 'Nelly’s measurements'}</h2>`;
+  if (!lock) o += `<div class="who"><button data-w="nelly" aria-pressed="${!mine}">Nelly’s</button><button data-w="mine" aria-pressed="${mine}">Mine</button></div>`;
+  o += `<p class="lead">${lock ? 'You are already knitting this size, so it is locked. To change it, start again from the beginning, under Help.' : mine ? 'The whole pattern now follows these numbers.' : 'This is the size Nelly is knitting. Type over any number, and the whole pattern changes to fit you.'}</p>` + pic('measure') + '<div class="ms">';
+  for (const [k, n, c, name, hint] of MS) { o += field(k, `<i style="background:${c}">${n}</i>`, name, hint, 'cm', off); if (k === 'loop') o += `<div class="mz tip"><b>Don’t skip number 3</b>Nelly’s first top part was planned without it. At round 21 it was tight and only just reached the armpit. If you have broad or muscular shoulders, this number matters most.</div>`; }
+  o += `</div><p style="margin-top:16px;font-weight:600;font-size:18px">How should it fit?</p><div class="fit">${Object.keys(FITN).map(k => `<button data-fit="${k}" aria-pressed="${st.m.fit === k}"${off}>${FITN[k]}</button>`).join('')}</div>`;
+  const odd = st.m.wide || st.m.st !== NELLY.st || st.m.rows !== NELLY.rows;
+  o += `<details${odd ? ' open' : ''}><summary>Your swatch, and wider hips or belly</summary><p>On 12 mm needles with two strands, Nelly gets 7 stitches and 9 rows in 10 cm. If your swatch is different, type yours.</p>${field('st', '<span></span>', 'Stitches in 10 cm', 'Count across, over 10 cm', '', off)}${field('rows', '<span></span>', 'Rows in 10 cm', 'Count down one column of V stitches', '', off)}${field('wide', '<span></span>', 'Widest part of your body', 'Only if your chest, belly or hips are wider than number 1', 'cm', off)}</details>`;
+  return o + `<div id="res">${outcome(st.m)}</div><p class="after">The sizes are calculated. Nobody has finished a sweater with them yet, so you try it on before the sleeves come off. Your numbers stay in this browser.</p>` + (S[at() + 1] && !lock ? `<p class="nx">Next: <b>${nextOf(1)}</b></p>` : '');
+}
 const nextOf = i => { const s = S[i]; if (!s) return ''; return s.kind === 'row' ? `${esc(s.title)}${s.short ? ', ' + s.short : ''}` : esc(s.title); };
 
 const act = t => `<span>${t.replace(/hang a marker/, '<span class="hang">$&</span>').replace(/hang the odd-coloured marker/, '<span class="hang odd">$&</span>').replace(/make one left|make one right|thumb loop/g, m => { const k = { left: 'l', right: 'r', loop: 'u' }[m.split(' ').pop()]; return `<b class="kf"><i class="g${k}">${{ l: 'L', r: 'R', u: 'T' }[k]}</i>${m}</b>`; }).replace(/(knit|purl) (\d+)/g, '$1&nbsp;$2')}</span>`; // new stitches have the same letter and colour as in the drawing
 function body(i) {
   const s = S[i];
   if (!s) return `<h2>It’s finished</h2><p class="lead">Every row is knitted. Enjoy your sweater.</p><p class="after">You can still open “All steps” to look something up.</p>`;
+  if (s.kind === 'size') return sizeStep();
   let o = `<div class="head"><h2 class="${s.kind !== 'row' ? 'q' : s.big.length > 9 ? 'long' : ''}">${s.kind === 'row' ? s.big : s.title}</h2>`;
   if (s.kind === 'row' && s.end) o += `<p class="cnt">stitches at the end<b>${s.end}</b></p>`;
   o += '</div>' + yarnRow(s);
@@ -70,7 +108,7 @@ function body(i) {
     const [hist, edge] = CH.history(S, i), m = $('main'), cs = getComputedStyle(m), W = Math.max(280, Math.round(m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
     const mk = k => s.marks === undefined || k >= s.marks ? 0 : k === s.odd ? 2 : 1;
     const parts = (s.walk || s.draw).map(([n, t, , c], k) => ({ text: s.walk ? c || t : t, name: n.startsWith('Under') ? '' : n, mark: mk(k) }));
-    const all = s.id === 'y6' ? [...parts, { text: 'cast on 8', name: '', mark: 0 }] : parts;
+    const all = s.id === 'y6' ? [...parts, { text: 'cast on ' + s.cast, name: '', mark: 0 }] : parts;
     dir = `<p class="dir"><span>last</span><span>right needle, ${/^y[1-6]$/.test(s.id) ? 'row' : 'round'} done</span><span>first stitch</span></p>` + CH.draw(all, W, s.yarn, hist, edge, s.needle, true);
     const close = CH.room(all, W) < 7.5; near = k => close ? CH.draw([parts[k]], Math.min(W, 460), s.yarn, hist, edge, s.needle) : '';
   }
@@ -94,8 +132,10 @@ function body(i) {
 const plainRow = s => s && s.kind === 'row' && s.lead === 'Knit every stitch.' && !s.sw && !s.steps;
 const run = i => { let n = 0; while (plainRow(S[i + n]) && S[i + n].part === S[i].part) n++; return n; };
 function numSay(s, v) {
-  if (s.key === 'body') return v === 44 ? 'As planned. You are there now.' : v < 44 ? `Undo ${44 - v} round${v < 43 ? 's' : ''}, back to round ${v}.` : `${v - 44} more round${v > 45 ? 's' : ''}. You can still pick the plain hem or the fuller sleeves, but not both.`;
-  return v === 46 ? 'As planned. You are there now.' : v > 46 ? `${v - 46} more round${v > 47 ? 's' : ''} on each sleeve.` : `Undo ${46 - v} round${v < 45 ? 's' : ''}, back to round ${v}.`;
+  const n = k => `${k} round${k > 1 ? 's' : ''}`, d = v - (s.key === 'top' ? C.Z.try : s.key === 'body' ? C.Z.body0 : C.Z.sleeve0);
+  if (s.key === 'top') return d ? `${d} more plain round${d > 1 ? 's' : ''}, for about ${cm(d, C.Z)} cm.` : 'No more rounds. It is deep enough now.';
+  const each = s.key === 'sleeve' ? ' on each sleeve' : '';
+  return !d ? 'As planned. You are there now.' : d > 0 ? `${d} more round${d > 1 ? 's' : ''}${each}.` : `Undo ${n(-d)}, back to round ${v}.`;
 }
 
 let shown = null;
@@ -137,6 +177,7 @@ const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('o
 // ---------- taps
 let lastTap = 0;
 function go() {
+  if (bad) return;
   if (view !== null && view !== at()) { view = null; return render(true); }
   const now = Date.now(), i = at(), s = S[i]; if (!s || now - lastTap < 450) return; // a double tap counts once
   lastTap = now; view = null;
@@ -156,7 +197,9 @@ $('main').addEventListener('click', e => {
   if (b.dataset.j) { jump(+b.dataset.j); return; }
   if (b.dataset.g) { look(+b.dataset.g); return; }
   const i = view === null ? at() : view, s = S[i];
-  if (b.dataset.z) { const z = $('zoom'); z.querySelector('img').src = IMG[b.dataset.z]; z.querySelector('img').alt = ALT[b.dataset.z]; z.showModal(); return; }
+  if (b.dataset.z) { const z = $('zoom'); z.querySelector('.z').innerHTML = art(b.dataset.z); z.showModal(); return; }
+  if (b.dataset.fit) { size({ fit: b.dataset.fit }); return; }
+  if (b.dataset.w) { if (b.dataset.w === 'nelly') { size({ ...NELLY }); } else { const f = $('m-around'); f.focus(); f.select(); } return; }
   if (!s.key) return;
   const cid = S[i].id, keep = $('main').scrollTop;
   const val = b.dataset.o !== undefined ? s.opts[+b.dataset.o][0] : b.dataset.n ? C[s.key] + +b.dataset.n : undefined;
@@ -165,7 +208,21 @@ $('main').addEventListener('click', e => {
   if (view !== null) view = idx(cid);
   render(); $('main').scrollTop = keep;
 });
+// a changed measurement: the choices belong to the old size, so they go back to the plan
+function size(m, keep) {
+  const y = $('main').scrollTop, next = { ...st.m, ...m }; bad = !!plan(next).err;
+  if (bad) st.m = next; else { view = null; change(() => { st.m = next; st.ch = {}; }); }
+  if (!keep) { render(); $('main').scrollTop = y; }
+  else { // someone is typing: change the words around the fields, never the fields
+    const box = document.createElement('div'); box.innerHTML = sizeStep();
+    for (const q of ['h2', '.lead', '.who', '#res']) $('main').querySelector(q).innerHTML = box.querySelector(q).innerHTML;
+    sweater(at()); $('done').firstChild.textContent = S[0].btn;
+  }
+  $('done').disabled = bad;
+}
+let bad = false;
 $('main').addEventListener('input', e => {
+  if (e.target.dataset.m) { const k = e.target.dataset.m, v = parseFloat(e.target.value.replace(',', '.')), x = isFinite(v) ? Math.round(v * 10) / 10 : 0; size({ [k]: x }, true); const [lo, hi] = LIMITS[k] || [0, 1e3]; e.target.setAttribute('aria-invalid', !(x >= lo && x <= hi)); return; }
   const s = S[view === null ? at() : view], el = e.target; if (!s) return;
   if (el.id === 'note') st.notes = { ...st.notes, [s.id]: el.value.slice(0, 2000) };
   else return;
@@ -186,7 +243,7 @@ document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => b.closest('
 
 // ---------- help, place code
 $('bh').onclick = () => { $('code').textContent = placeCode(); $('dh').showModal(); };
-$('cgo').onclick = () => { const r = readCode($('ci').value); if (!r) { $('cm').textContent = 'That code doesn’t fit. It looks like ' + placeCode(); return; } view = null; change(() => { st.cur = r.cur; st.ch = r.ch; st.last = null; }); $('ci').value = ''; $('cm').textContent = ''; $('dh').close(); render(true); toast(`Your place is now ${S[at()] ? S[at()].title : 'the end'}`); };
+$('cgo').onclick = () => { const r = readCode($('ci').value); if (!r) { $('cm').textContent = 'That code doesn’t fit. It looks like ' + placeCode(); return; } view = null; change(() => { st.cur = r.cur; st.m = r.m; st.ch = r.ch; st.last = null; }); $('ci').value = ''; $('cm').textContent = ''; $('dh').close(); render(true); toast(`Your place is now ${S[at()] ? S[at()].title : 'the end'}`); };
 function ask(h, p, bs) { const d = $('ask'); d.querySelector('h2').textContent = h; d.querySelector('p').textContent = p; const w = d.querySelector('div'); w.innerHTML = ''; bs.forEach(([t, f], k) => { const b = document.createElement('button'); b.className = 'b2' + (k ? '' : ' fill'); b.textContent = t; b.onclick = () => { d.close(); f(); }; w.append(b); }); d.oncancel = e => e.preventDefault(); if (!d.open) d.showModal(); }
 $('rst').onclick = () => ask('Clear everything?', 'Your place, choices and notes will be gone.', [['Keep my place', () => {}], ['Clear everything', () => { view = null; change(() => { st = fresh(); }); $('dh').close(); render(true); }]]);
 
@@ -197,6 +254,7 @@ let lock; async function wake() { try { lock = await navigator.wakeLock.request(
 
 // ---------- start
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && okState(o.st)) st = clean(o.st); } catch { canStore = false; }
-if (!canStore || !st.at) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.ch = h.ch; } }
+if (!canStore || !st.at) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.m = h.m; st.ch = h.ch; } }
+if (!st.m || plan(st.m).err) st.m = { ...NELLY };
 rebuild(); render(true); local(); wake();
 }

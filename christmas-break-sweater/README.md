@@ -2,16 +2,16 @@
 
 **[Knit it row by row](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/)** · [See it on the website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)
 
-<img src="sweater.webp" width="520" alt="A chunky sweater that fades from beige to blue">
+<img src="photos/yarn.jpg" width="380" alt="A beige and a blue ball of fluffy mohair yarn"> <img src="photos/swatch.jpg" width="380" alt="The swatch, from beige through a mix to blue">
 
 A roomy raglan with a round neck, knitted in one piece from the neck down. It is beige at the top and blends into blue just under the arms.
 
-- **[Pattern](pattern.md)**: every step in words and pictures, with the swatch.
-- **[Click-through pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/)**: one row at a time, with a drawing of the stitches on the needle. It remembers your row. To knit without internet, download [the file](click-through/index.html) and open it in a browser.
+- **[Written pattern](pattern.md)**: the first version, in one size, with the swatch. The click-through pattern has the newer, looser numbers.
+- **[Click-through pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/)**: one row at a time, in your own size. It starts with Nelly’s measurements; type yours over them and every stitch count changes. It remembers your row, and your numbers stay in your browser. To knit without internet, download [the file](click-through/index.html) and open it in a browser.
 - **[The sweater in 3D](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/sweater-3d/)**: turn it and try different stripes and sleeves.
 - **[Designs](designs/)**: the 14 stripe ideas this one was chosen from, with [their rows](designs/rows.md).
 
-**Status:** on the needles. The first version came out tight, so the steps from round 22 on will change.
+**Status:** on the needles. The first version came out tight. The click-through pattern has a looser one, which has not been tried on yet.
 
 ## How it came about
 
@@ -77,6 +77,6 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
-The click-through page is built from [`click-through/source`](click-through/source/). `python3 build.py` puts it together (it needs Pillow), and `node test.js` checks that the stitch counts add up for every combination of choices.
+The click-through page is built from [`click-through/source`](click-through/source/). `python3 build.py` puts it together (it needs Pillow), and `node test.js` checks that the stitch counts add up for many sizes and every combination of choices. The size is worked out in `size.js`.
 
-The sweater pictures are computer drawings. Only the swatch is a photo.
+The photos show the real yarn and swatch. The other pictures are computer drawings.
