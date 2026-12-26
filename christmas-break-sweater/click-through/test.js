@@ -26,6 +26,7 @@ function knit(c) {
   // both fronts, both sleeves and the back stay in step, and the colours line up on body and sleeves
   assert.equal(Z.at(c.top).b, Z.b); assert.equal(Z.at(c.top).s, Z.s); assert.equal(Z.at(c.top).f, Z.b, J); assert.equal(Z.count(Z.try), Z.count(c.top), J);
   for (let r = c.top + 1; r <= Math.min(c.body, c.sleeve); r++) for (const p of ['b', 's1-', 's2-']) assert.equal(by(p + r).yarn, r === c.top + 1 ? 'bb' : r <= c.top + 1 + c.mix ? 'mx' : 'bl', J);
+  assert.deepStrictEqual(S.filter(s => s.fix).map(s => s.id), ['b', 's1-', 's2-'].flatMap(p => [c.top + 3, c.top + 3 + c.mix].map(r => p + r)), J);
   assert(S.findIndex(s => s.id === 'k0') > S.findIndex(s => s.id === 's2-x'), 'the neck comes last');
   const y = metres(Z, c); if (Z.named) assert(Math.max(y.beige1 + 25, y.blue12, y.blue3) <= 160, J + JSON.stringify(y));
   assert(2 * y.beige23 + y.beige1 <= 160 * Z.balls.s && 2 * y.blue12 + y.blue3 <= 160 * Z.balls.b, 'yarn ' + J + JSON.stringify([Z.balls, y]));

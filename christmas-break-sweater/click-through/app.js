@@ -95,12 +95,13 @@ function body(i) {
   if (s.kind === 'row' && s.end) o += `<p class="cnt">stitches at the end<b>${s.end}</b></p>`;
   o += '</div>' + yarnRow(s);
   if (i === wipAt()) o += `<p class="her"><b>Nelly is here.</b> This round was finished on ${WIP.day}.</p>`;
+  if (s.fix) o += '<p class="lead"><b>First, hide the colour step.</b></p>' + list('ol', s.fix.steps) + CH.hide(s.fix.lo, s.fix.hi);
   if (s.lead) o += `<p class="lead">${s.lead}</p>`;
   // the whole row on one needle; if its stitches get too small to count on this screen, each part follows once more, larger
   let near = null, dir = '';
   if (s.walk || s.draw) {
     const [hist, edge] = CH.history(S, i), m = $('main'), cs = getComputedStyle(m), W = Math.max(280, Math.round(m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
-    const mk = k => s.marks === undefined || k >= s.marks ? 0 : k === s.odd ? 2 : 1;
+    const mk = k => s.one ? (k === (s.walk || s.draw).length - 1 ? 2 : 0) : s.marks === undefined || k >= s.marks ? 0 : k === s.odd ? 2 : 1;
     const parts = (s.walk || s.draw).map(([n, t, , c], k) => ({ text: s.walk ? c || t : t, name: n.startsWith('Under') ? '' : n, mark: mk(k) }));
     const all = s.id === 'y6' ? [...parts, { text: 'cast on ' + s.cast, name: '', mark: 0 }] : parts;
     dir = `<p class="dir"><span>last</span><span>right needle, ${/^y[1-6]$/.test(s.id) ? 'row' : 'round'} done</span><span>first stitch</span></p>` + CH.draw(all, W, s.yarn, hist, edge, s.needle, true);

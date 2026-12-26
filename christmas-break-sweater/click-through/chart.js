@@ -52,6 +52,32 @@ const CH = (() => {
       + `<path d="M${W} ${y0 - 4.5}H${f(E - last)}L${f(E - last - 15)} ${y0}L${f(E - last)} ${y0 + 4.5}H${W}Z" fill="${nd[0]}" stroke="${nd[1]}"/>` + paint(live) + rings + ar + labels;
     return `<svg class="ch${whole ? ' whole' : ''}" viewBox="0 ${f(y1)} ${f(W)} ${f(y2 - y1)}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg>`;
   }
+  // Hiding the colour step, in three pictures under each other. Seen as you knit: needle on top, the rows below hang down.
+  function hide(lo, hi) {
+    const W = 328, w = 38, sw = 9.5, line = 2, H = 27, tall = 22, nd = ['#FFFFFF', '#242424'], R = 'r', PH = 160;
+    const cols = y => y === 'bb' ? ['s', 's'] : y === 'mx' ? ['b', 's'] : ['b', 'b'], st = (d, k) => `<path d="${d}" stroke="${C[k][1]}" stroke-width="${sw + line}"/><path d="${d}" stroke="${C[k][0]}" stroke-width="${sw}"/>`;
+    const txt = (x, y, t, z, b, c) => `<text x="${x}" y="${y}" text-anchor="${c ? 'start' : 'middle'}" font-size="${z}" font-weight="${b}" fill="currentColor">${t}</text>`;
+    const leg = (x, y, side, k) => st(`M${f(x + side * w * .36)} ${f(y - H * .35)}Q${f(x + side * w * .3)} ${f(y + H * .3)} ${f(x + side * w * .05)} ${f(y + H * .62)}`, k);
+    const vee = (x, y, c, i, r) => { const [a, b] = i % 2 ? [c[1], c[0]] : c; return leg(x, y, -1, a) + (r === 0 ? '' : leg(x, y, 1, r || b)); };
+    const loop = (x, y0, k) => st(`M${f(x - w * .2)} ${y0 + tall}C${f(x - w * .5)} ${y0} ${f(x - w * .3)} ${y0 - tall} ${f(x)} ${y0 - tall}S${f(x + w * .5)} ${y0} ${f(x + w * .2)} ${y0 + tall}`, k);
+    const [L, U] = [cols(lo), cols(hi)], left = [160, 122, 84, 46], right = [262, 300]; let g = '';
+    for (let p = 0; p < 3; p++) {
+      const o3 = p === 2 ? 1 : 0, t = p * PH, y = t + 62, r1 = y + tall + 10, r2 = r1 + H, ls = p === 2 ? left.slice(1) : left, sh = p === 1 ? -24 : 0, rs = p === 2 ? [224 - 6, ...right] : right;
+      g += `<circle cx="12" cy="${t + 14}" r="11" fill="currentColor"/><text x="12" y="${t + 19}" text-anchor="middle" font-size="14" font-weight="600" class="hn">${p + 1}</text>` + txt(30, t + 19, ['Lift the red leg', 'Knit these two together', 'Now they are one stitch'][p], 15, 600, 1);
+      // the rows below
+      ls.forEach((x, i) => { g += vee(x + sh, r2, L, i + o3 + 1) + vee(x + sh, r1, L, i + o3, i || p === 2 ? undefined : p ? 0 : R); });
+      rs.forEach((x, i) => { const n = p === 2 && !i; g += vee(x, r2, L, i + o3) + vee(x, r1, n ? U : L, i + o3 + 1, n ? R : undefined); });
+      // needles, then the loops on them
+      const tl = p === 2 ? 158 : 196, tr = p === 2 ? 186 : 226;
+      g += `<path d="M0 ${y - 5}H${tl - 16}L${tl} ${y}L${tl - 16} ${y + 5}H0Z" fill="${nd[0]}" stroke="${nd[1]}"/><path d="M${W} ${y - 5}H${tr + 16}L${tr} ${y}L${tr + 16} ${y + 5}H${W}Z" fill="${nd[0]}" stroke="${nd[1]}"/>`;
+      ls.forEach((x, i) => g += loop(x + sh, y, U[(i + o3) % 2])); rs.forEach((x, i) => g += loop(x, y, p === 2 && !i ? R : U[(i + o3) % 2]));
+      if (p === 1) g += st(`M${left[0] - 4} ${r1 + H * .5}C${left[0] + 12} ${r1} ${left[0] - 3} ${y - tall} ${left[0] + 9} ${y - tall}S${left[0] + 22} ${y + 2} ${left[0] + 16} ${y + tall - 4}`, R) + `<path d="M${left[0] - 40} ${y - tall - 7}v-5H${left[0] + 24}v5" stroke="currentColor" stroke-width="1.600"/>`;
+      if (p === 0) g += `<path d="M${left[0] + 24} ${r1 + 6}C${left[0] + 46} ${r1 - 2} ${left[0] + 44} ${y + 22} ${left[0] + 32} ${y + 12}" stroke="${C.r[1]}" stroke-width="2.600"/><path d="M${left[0] + 41} ${y + 11}l-10 0l3 10" stroke="${C.r[1]}" stroke-width="2.600"/>`;
+      const mx = (p === 2 ? (rs[0] + rs[1]) / 2 : 238), e = `<ellipse cx="${mx}" cy="${y + 3}" rx="4.500" ry="14"`; g += `${e} stroke="#242424" stroke-width="4.600"/>${e} stroke="#FFFFFF" stroke-width="2.400"/>`;
+      if (!p) g += txt(74, r2 + 34, 'left needle', 12, 400) + txt(272, r2 + 34, 'right needle', 12, 400);
+    }
+    return `<svg class="ch hide" viewBox="0 0 ${W} ${PH * 3 - 8}" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lift the right leg of the stitch below the first stitch onto the left needle and knit the two together">${g}</svg>`;
+  }
   // the rows below step i in the same piece of knitting
   function history(S, i) {
     const h = [], me = S[i].id.match(/^(s\d-|[a-z])/)[1]; let edge = false;
@@ -65,6 +91,6 @@ const CH = (() => {
     if (S[i].id === 'y1') { h.push(['bb', true]); edge = true; }
     return [h, edge];
   }
-  return { NEW, draw, room, history, ops };
+  return { NEW, hide, draw, room, history, ops };
 })();
 if (typeof module !== 'undefined') module.exports = { CH };
