@@ -74,6 +74,14 @@ const SW = (() => {
     return { edge, vb: [-wideX, -5, 2 * wideX, y2 + 8], svg: `<defs><clipPath id="nk"><path clip-rule="evenodd" d="M-90 -20H90V90H-90Z${hole}"/></clipPath></defs><path class="ghost" d="${out}"/><path class="hole r" data-r="y6" d="${hole}"/><g clip-path="url(#nk)"><path class="ds r" data-r="y1" d="M${T0}L${f(fx(0))} .2L8 .2ZM${-T0[0]} ${T0[1]}L${f(-fx(0))} .2L-8 .2Z"/>${G.join('')}</g>${raglan}<g class="r" data-r="n3">${neck}</g><g id="ndl"></g>` };
   }
   const pathOf = L => { let o = ''; for (let i = 0; i <= 10; i++) { const p = L(i / 10); o += (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1]); } return o; };
-  return { draw, pathOf };
+  // puts the drawing into an svg element and fills in the first i steps; D is what draw() returned
+  function fill(el, D, S, i) {
+    if (el.D !== D) { el.D = D; el.setAttribute('viewBox', D.vb.join(' ')); el.innerHTML = D.svg; }
+    const on = new Set(S.slice(0, i).map(s => s.id));
+    el.querySelectorAll('.r').forEach(g => g.classList.toggle('on', on.has(g.dataset.r)));
+    let L = null; for (let j = i - 1; j >= 0 && !L; j--) { const s = S[j]; if (s.part === 'neck') continue; if (/^y[1-5]$/.test(s.id)) break; if (/^s\d-x|^h99/.test(s.id)) break; L = D.edge[s.id]; }
+    el.querySelector('#ndl').innerHTML = (L || []).map(q => `<path class="nd" d="${pathOf(q)}"/>`).join('');
+  }
+  return { draw, fill };
 })();
 if (typeof module !== 'undefined') module.exports = SW;

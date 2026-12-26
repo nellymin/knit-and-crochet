@@ -4,7 +4,7 @@
 // step: { id, title, say, text, list: [], ol: [], pic, note, videos: [[address, words]], button }
 //   rows: 12          tap once per row, 12 times. first: 5 starts at Row 5. word: 'Round' instead of 'Row'
 //   until: '120 cm'   as many rows as it takes, with a second button to go on
-//   cycle: [a, b]     what each row says in turn, instead of one say. A function (row number) => words also works
+//   cycle: [a, b]     what each row says in turn, instead of one say; with as many pictures in pic, each row shows its own. A function (row number) => words also works
 // Ids are what a saved place refers to, so don't rename them.
 (() => {
   const P = PATTERN, $ = i => document.getElementById(i), KEY = 'steps-' + P.id;
@@ -19,6 +19,9 @@
   const list = (t, a) => a ? `<${t}>${a.map(x => `<li>${x}</li>`).join('')}</${t}>` : '';
   const pic = k => { const p = P.pics && P.pics[k]; return p ? `<figure>${p.svg || `<img src="${p.src}" alt="${p.alt}">`}</figure>` : ''; };
 
+  // one picture for each row of the cycle: show only the one for the row you are on
+  const pics = (s, here, n) => { const a = [].concat(s.pic || []); return here && counted(s) && Array.isArray(s.cycle) && a.length === s.cycle.length ? [a[(n - first(s)) % a.length]] : a; };
+
   function body(i) {
     const s = S[i]; if (!s) return `<h2>It’s finished</h2><p class="text">${P.end || 'Every row is done. Enjoy it.'}</p>`;
     const here = i === at(), n = first(s) + (here ? st.row : 0);
@@ -26,7 +29,7 @@
     if (counted(s)) o += `<p class="left">${here ? s.title + ', ' : ''}${s.until ? 'until it measures ' + s.until : here ? `${s.rows - st.row} to go` : `${s.rows} ${word(s).toLowerCase()}s`}</p>`;
     if (counted(s) && !here && Array.isArray(s.cycle)) o += list('ol', s.cycle); else { const t = says(s, n); if (t) o += `<p class="say">${t}</p>`; }
     if (s.text) o += `<p class="text">${s.text}</p>`;
-    o += list('ul', s.list) + list('ol', s.ol) + [].concat(s.pic || []).map(pic).join('');
+    o += list('ul', s.list) + list('ol', s.ol) + pics(s, here, n).map(pic).join('');
     if (s.note) o += `<p class="note">${s.note}</p>`;
     if (s.videos) o += `<p class="vid">${s.videos.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('<br>')}</p>`;
     return o + (S[i + 1] ? `<p class="next">Next: <b>${S[i + 1].title}</b></p>` : '');

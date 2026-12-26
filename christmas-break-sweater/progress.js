@@ -5,7 +5,7 @@ const PROGRESS = {
   date: '2026-12-26',
   round: 25,
   step: 'y25',
-  next: 'Next I try it on, to see how many more rounds it needs before the sleeves come off.',
+  next: 'I tried it on, and it needs a few more rounds before the sleeves come off.',
   photo: '',
   photoAlt: 'The sweater so far, lying flat'
 };

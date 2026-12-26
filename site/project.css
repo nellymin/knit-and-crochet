@@ -11,3 +11,9 @@
 .films .by{font-size:17px;font-weight:600;margin-bottom:4px}.films p+p{margin-top:0}
 .draw{border:1px solid var(--line);border-radius:var(--r);padding:32px 24px}.draw svg{display:block;width:100%;height:auto}
 @media(max-width:700px){.top{margin-bottom:24px}.project{grid-template-columns:minmax(0,1fr);gap:32px}.about .btn{width:100%}.films{grid-template-columns:1fr}.films p{font-size:17px}.films .by{font-size:20px}.draw{padding:20px 12px}}
+#photos{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}#photos img,.mine svg{height:270px;aspect-ratio:auto}
+.mine{grid-column:span 2}.mine svg{display:block;width:100%;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+@media(max-width:700px){#photos{grid-template-columns:1fr 1fr}#photos img,.mine svg{height:180px}}
+/* the first photo is wide; the columns follow the photos' shapes, so all three are equally high */
+#tries{grid-column:1/-1;display:grid;grid-template-columns:2.15fr 1.5fr 1.5fr;gap:12px}#photos #tries img{height:auto;aspect-ratio:auto}
+@media(max-width:700px){#tries{grid-template-columns:1fr 1fr}#tries figure:first-child{grid-column:1/-1}}

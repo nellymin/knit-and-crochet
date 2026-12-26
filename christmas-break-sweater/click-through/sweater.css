@@ -1,0 +1,6 @@
+/* The colours of the sweater drawing, here and on the project page. .on is a row that is knitted. */
+.r{display:none}.on{display:inline}
+.ds{fill:#8E7F6D}.db{fill:#3C4873}.dm{fill:#65646F}.ys{fill:var(--beige)}.yb{fill:#7080B4}
+.ghost{fill:#fff;stroke:#8A8A8A;stroke-width:.35;stroke-dasharray:1.2 1}
+.hole{fill:#8E7F6D}.rl{stroke:var(--ink);stroke-width:.3;fill:none}
+.nd{fill:none;stroke:var(--red);stroke-width:.9}

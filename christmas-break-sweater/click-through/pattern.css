@@ -19,11 +19,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #top h1{font-size:17px;margin-right:auto;white-space:nowrap}#top a{color:inherit;text-decoration:none}#top a:hover{text-decoration:underline}
 #top button,.dh button{min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:.15em;white-space:nowrap}
 #sw{display:block;width:100%;height:clamp(96px,17.5vh,230px)}
-.r{display:none}.on{display:inline}
-.ds{fill:#8E7F6D}.db{fill:#3C4873}.dm{fill:#65646F}.ys{fill:var(--beige)}.yb{fill:#7080B4}
-.ghost{fill:#fff;stroke:#8A8A8A;stroke-width:.35;stroke-dasharray:1.2 1}
-.hole{fill:#8E7F6D}.rl{stroke:var(--ink);stroke-width:.3;fill:none}
-.nd{fill:none;stroke:var(--red);stroke-width:.9}
+#cap{text-align:center;font-weight:600;font-size:15px;line-height:1.4;margin-top:6px}
 #bar{display:flex;gap:4px;margin-top:8px}
 #bar i{height:4px;background:var(--line);flex:1}
 #bar i b{display:block;height:100%;background:var(--blue)}

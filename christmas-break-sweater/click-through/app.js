@@ -6,7 +6,7 @@ const ALT = { caston: 'Stitches cast on a needle', make1: 'How to make one', thu
 
 // ---------- saved state, kept in this browser
 const fresh = () => ({ v: 1, at: 0, cur: 'p0', m: { ...NELLY }, ch: {}, notes: {}, t: [], last: null });
-let st = fresh(), S = [], C = {}, view = null, edge = {}, sig = '', canStore = true;
+let st = fresh(), S = [], C = {}, view = null, drawn = null, sig = '', canStore = true;
 const okState = o => o && typeof o === 'object' && o.v === 1 && typeof o.cur === 'string';
 const clean = o => ({ ...fresh(), ...JSON.parse(JSON.stringify(o)) });
 const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ st })); canStore = true; } catch { canStore = false; } try { history.replaceState(null, '', '#' + placeCode()); } catch {} };
@@ -50,13 +50,12 @@ function yarnRow(s) {
   else return '';
   return o + `<span class="nn${s.needle === 9 ? ' nine' : ''}">${s.needle} mm</span></div>`;
 }
-function sweater(i) {
-  const k = JSON.stringify([C.m, C.top, C.mix, C.body, C.hem, C.full, C.sleeve, C.neck]), el = $('sw');
-  if (k !== sig) { sig = k; const D = SW.draw(S, C); edge = D.edge; el.setAttribute('viewBox', D.vb.join(' ')); el.innerHTML = D.svg; }
-  const on = new Set(S.slice(0, i).map(s => s.id));
-  el.querySelectorAll('.r').forEach(g => g.classList.toggle('on', on.has(g.dataset.r)));
-  let L = null; for (let j = i - 1; j >= 0 && !L; j--) { const s = S[j]; if (s.part === 'neck') continue; if (/^y[1-5]$/.test(s.id)) break; if (/^s\d-x|^h99/.test(s.id)) break; L = edge[s.id]; }
-  $('sw').querySelector('#ndl').innerHTML = (L || []).map(q => `<path class="nd" d="${SW.pathOf(q)}"/>`).join('');
+function sweater(i) { // before a visitor's first row, Nelly's size shows Nelly's sweater
+  const k = JSON.stringify([C.m, C.top, C.mix, C.body, C.hem, C.full, C.sleeve, C.neck]);
+  if (k !== sig) { sig = k; drawn = SW.draw(S, C); }
+  const hers = wipAt() >= 0 && at() < idx('y0') && i < idx('y0'), t = hers ? `Nelly’s sweater, round ${WIP.round} (${WIP.day})` : '';
+  SW.fill($('sw'), drawn, S, hers ? wipAt() + 1 : i);
+  $('sw').setAttribute('aria-label', t || 'Your sweater so far'); $('cap').textContent = t; $('cap').hidden = !t;
 }
 // Nelly's own round, from ../progress.js. It shows only in Nelly's size, and never moves the bookmark
 const WIP = typeof PROGRESS === 'undefined' ? null : PROGRESS, wipAt = () => WIP && isNelly(st.m) ? idx(WIP.step) : -1;

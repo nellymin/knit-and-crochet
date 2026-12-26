@@ -8,8 +8,10 @@
 <meta property="og:title" content="Christmas Break Sweater">
 <meta property="og:image" content="https://nellymin.github.io/knit-and-crochet/site/cover.jpg">
 <link rel="icon" href="../site/icon.png">
-<link rel="stylesheet" href="../site/site.css">
-<link rel="stylesheet" href="../site/project.css">
+<!-- raise v after a change to a style or script, so browsers don’t mix old and new files -->
+<link rel="stylesheet" href="../site/site.css?v=3">
+<link rel="stylesheet" href="../site/project.css?v=3">
+<link rel="stylesheet" href="click-through/sweater.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -29,8 +31,14 @@
 
 <!-- To change a photo, save the new one over the old file in photos/. -->
 <div class="pair" id="photos">
+<figure class="mine" id="mine" hidden><a href="click-through/#nelly"><svg role="img" aria-label="My sweater so far"></svg></a><figcaption></figcaption></figure>
 <figure><img src="photos/yarn.jpg" width="1200" height="1500" alt="A beige and a blue ball of fluffy mohair yarn"><figcaption>The yarn</figcaption></figure>
 <figure><img src="photos/swatch.jpg" width="1200" height="1500" alt="Knitted swatch that goes from beige through a mix to blue, with a measuring tape"><figcaption>My swatch</figcaption></figure>
+<div id="tries">
+<figure><img src="photos/round-21-front.jpg" width="784" height="364" alt="The beige top part tried on after round 21, from the front"><figcaption>Trying it on, round 21</figcaption></figure>
+<figure><img src="photos/round-21-side.jpg" width="921" height="614" alt="The same try-on, turned a little to the side"><figcaption>From the side</figcaption></figure>
+<figure><img src="photos/round-25-side.jpg" width="1035" height="690" alt="The longer top part tried on after round 25, turned to the side"><figcaption>Round 25</figcaption></figure>
+</div>
 </div>
 
 <section id="materials">
@@ -63,13 +71,20 @@
 </main>
 </div>
 
-<script src="progress.js"></script>
+<script src="progress.js?v=3"></script>
+<script src="click-through/size.js?v=3"></script>
+<script src="click-through/steps.js?v=3"></script>
+<script src="click-through/sweater.js?v=3"></script>
 <script>
 // addresses from when the pattern was on this page
 if (/^#(pattern$|nelly$|[a-z0-9+]+-\d)/.test(location.hash)) location.replace('click-through/' + (location.hash === '#pattern' ? '' : location.hash));
 if (typeof PROGRESS !== 'undefined') {
   document.getElementById('now').innerHTML = `<a href="click-through/#nelly">Round ${PROGRESS.round}</a> is done (${PROGRESS.day}). ${PROGRESS.next}`;
-  if (PROGRESS.photo) document.getElementById('photos').insertAdjacentHTML('afterbegin', `<figure><img src="photos/${PROGRESS.photo}" alt="${PROGRESS.photoAlt}"><figcaption>Mine, ${PROGRESS.day}</figcaption></figure>`);
+  // my sweater so far: the photo if there is one, otherwise the drawing filled in to my round
+  const fig = document.getElementById('mine'), C = settle({ m: { ...NELLY } }), S = build(C), i = S.findIndex(s => s.id === PROGRESS.step);
+  if (PROGRESS.photo) fig.firstElementChild.innerHTML = `<img src="photos/${PROGRESS.photo}" alt="${PROGRESS.photoAlt}">`;
+  else if (i >= 0) SW.fill(fig.querySelector('svg'), SW.draw(S, C), S, i + 1);
+  fig.lastElementChild.textContent = `Mine, round ${PROGRESS.round}`; fig.hidden = !PROGRESS.photo && i < 0;
 }
 </script>
 </body>

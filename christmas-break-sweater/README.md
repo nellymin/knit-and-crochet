@@ -8,7 +8,7 @@ A roomy raglan with a round neck, knitted in one piece from the neck down. It is
 
 The [website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/) has the pattern row by row in your own size, the materials and the moodboard. The [written pattern](pattern.md) is the first version, in one size, and came out tight.
 
-**Where it is now (26 December):** round 25 is done, 140 stitches, the top all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). Next is trying it on, to see how many more rounds it needs before the sleeves come off. The first version came out tight. The pattern on the website is a looser one, which has not been tried on yet.
+**Where it is now (26 December):** round 25 is done, 140 stitches, the top all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). I tried it on, and it needs a few more rounds before the sleeves come off. The first version came out tight. The pattern on the website is a looser one, tried on down to round 25 so far.
 
 ## How it came about
 
