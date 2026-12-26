@@ -1,19 +1,21 @@
-# Chunky ombré mohair sweater
+# Christmas Break Sweater
+
+**[Knit it row by row](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/)** · [See it on the website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)
+
+<img src="sweater.webp" width="520" alt="A chunky sweater that fades from beige to blue">
 
 A roomy raglan with a round neck, knitted in one piece from the neck down. It is beige at the top and blends into blue just under the arms.
 
 - **[Pattern](pattern.md)**: every step in words and pictures, with the swatch.
-- **[Click-through pattern](click-through/index.html)**: one row at a time, with a drawing of the stitches on the needle. Download the file and open it in a browser. It works without internet and remembers your row.
-- **[The sweater in 3D](sweater-3d/)**: turn it and try different stripes and sleeves.
+- **[Click-through pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/)**: one row at a time, with a drawing of the stitches on the needle. It remembers your row. To knit without internet, download [the file](click-through/index.html) and open it in a browser.
+- **[The sweater in 3D](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/sweater-3d/)**: turn it and try different stripes and sleeves.
 - **[Designs](designs/)**: the 14 stripe ideas this one was chosen from, with [their rows](designs/rows.md).
 
-**Status:** on the needles. Nobody has finished a sweater with this pattern yet, so the numbers may still change.
+**Status:** on the needles. The first version came out tight, so the steps from round 22 on will change.
 
 ## How it came about
 
 ### 1. The yarn
-
-![A beige and a blue ball of mohair](photos/yarn.jpg)
 
 Three beige and three blue balls of Bellissima by Permin: 50 g and about 160 m each, 85% kid mohair, with a thin silver thread. Held double, that is 240 m of each colour. There was no way to buy more, so every plan had to fit in that.
 
@@ -27,7 +29,7 @@ See also [designs 1 to 6](designs/designs-1-to-6.jpg) and [A to D](designs/desig
 
 ### 3. The swatch
 
-![The swatch with a measuring tape](photos/swatch.jpg)
+<img src="photos/swatch.jpg" width="420" alt="The swatch with a measuring tape">
 
 15 mm looked as if it would be too see-through, so the swatch was knitted on 12 mm. It came out at about 7 stitches and 9 rows in 10 cm, looser than the 8.5 and 11 the plan had assumed. All the numbers were worked out again from there.
 
@@ -58,9 +60,15 @@ python3 calculations/ball_plan.py
 
 About a third of the beige and a fifth of the blue should be left over.
 
+### 7. The armpit
+
+![Measure from the edge of the knitting down to 2 cm below the armpit](armpit-gap.png)
+
+At round 21 the top was tight and only just reached the armpit. It had been planned without the loop from the armpit, up over the shoulder and back, which is about 47 cm. A deeper, looser version is on the needles now. If you have broad or muscular shoulders, measure that loop before you cast on, and try the top on before you set the sleeves aside.
+
 ## Running things yourself
 
-The 3D sweater loads its files from the folder, so it needs a small web server:
+Both pages are [live](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/) and need nothing installed. To run your own copy: the 3D sweater loads its files from the folder, so it needs a small web server:
 
 ```
 cd sweater-3d
@@ -71,4 +79,4 @@ Then open http://localhost:8000.
 
 The click-through page is built from [`click-through/source`](click-through/source/). `python3 build.py` puts it together (it needs Pillow), and `node test.js` checks that the stitch counts add up for every combination of choices.
 
-The sweater pictures are computer drawings. Only the yarn and the swatch are photos.
+The sweater pictures are computer drawings. Only the swatch is a photo.

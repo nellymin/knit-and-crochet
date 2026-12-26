@@ -197,6 +197,6 @@ let lock; async function wake() { try { lock = await navigator.wakeLock.request(
 
 // ---------- start
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && okState(o.st)) st = clean(o.st); } catch { canStore = false; }
-if (!canStore) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.ch = h.ch; } }
+if (!canStore || !st.at) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.ch = h.ch; } }
 rebuild(); render(true); local(); wake();
 }

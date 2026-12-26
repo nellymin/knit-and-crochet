@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nelly’s knit &amp; crochet</title>
+<meta name="description" content="Things Nelly knits and crochets, with patterns you can click through row by row.">
+<meta property="og:title" content="Nelly’s knit &amp; crochet">
+<meta property="og:image" content="https://nellymin.github.io/knit-and-crochet/site/cover.jpg">
+<meta name="theme-color" content="#53629A">
+<link rel="stylesheet" href="site/site.css">
+<style>
+.pieces{display:grid;gap:120px}
+.piece{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center}
+.piece>div{display:grid;gap:26px;justify-items:start}
+.piece .go{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+.piece h2 a{text-decoration:none}
+.piece img{width:100%}
+.sub{font-size:1.2rem;margin-top:12px}
+.hello{color:#fff;padding:3vh 0 0}
+body{min-height:100vh}
+main{padding-bottom:70px}
+@media(max-width:820px){.piece{grid-template-columns:1fr}.piece>a{order:-1;width:min(100%,440px);margin:14px auto 0}.piece .go{width:100%}.piece .btn{width:100%}.hello{padding:0}}
+</style>
+</head>
+<body class="fade">
+<header class="wrap">
+<div class="top"><span></span><a href="https://github.com/nellymin/knit-and-crochet">GitHub</a></div>
+<h1 class="hello">Nelly’s knit &amp; crochet</h1>
+</header>
+<main class="wrap pieces">
+
+<!-- The name of a piece is only words: change it here, on its own page and in the README files. -->
+<!-- One <article class="piece"> per project, newest first. To add one, copy this block and change the folder, picture and words. -->
+<article class="piece">
+<div>
+<div><h2><a href="christmas-break-sweater/">Christmas Break Sweater</a></h2><p class="sub">A fast, fluffy knit for the quiet days</p></div>
+<dl class="facts" style="grid-template-columns:auto auto">
+<div><dt>Level</dt><dd>Confident beginner</dd></div>
+<div><dt>Needles</dt><dd>12 mm and 9 mm</dd></div>
+<div><dt>Stitches</dt><dd>Knit, purl, make one, rib</dd></div>
+<div><dt>Yarn</dt><dd>Kid mohair, held double</dd></div>
+</dl>
+<div class="go"><a class="btn" href="christmas-break-sweater/click-through/">Knit it row by row</a><a href="christmas-break-sweater/">See the project</a></div>
+</div>
+<a href="christmas-break-sweater/" aria-label="Christmas Break Sweater"><img src="christmas-break-sweater/sweater.webp" width="1200" height="1144" alt="A chunky sweater that fades from beige at the top to blue at the bottom"></a>
+</article>
+
+</main>
+</body>
+</html>

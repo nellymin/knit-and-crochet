@@ -1,9 +1,22 @@
-# Knit & crochet
+<p align="center">
+<a href="https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/"><img src="site/cover.jpg" alt="Open the Christmas Break Sweater pattern and knit it row by row"></a>
+</p>
 
-Patterns, plans and pictures of things I make. Each piece has its own folder.
+<h3 align="center">
+<a href="https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/">Knit it row by row</a>
+&nbsp;·&nbsp;
+<a href="https://nellymin.github.io/knit-and-crochet/">See the website</a>
+</h3>
 
-| Piece | What it is | Status |
+| Piece | | |
 |---|---|---|
-| [Chunky ombré mohair sweater](mohair-sweater/) | Neck-down raglan, two strands on 12 mm needles, beige into blue | on the needles |
+| **[Christmas Break Sweater](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)** | On the needles | [Click-through pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/) · [3D](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/sweater-3d/) · [Written pattern](christmas-break-sweater/pattern.md) · [How it came about](christmas-break-sweater/README.md) |
 
-![The planned sweater in 3D](mohair-sweater/sweater-3d/0-front.jpg)
+<details>
+<summary>Adding a piece</summary>
+
+1. Make a folder for it, with its own `index.html`. The one in `christmas-break-sweater` is a good start.
+2. Copy the `<article class="piece">` block in [`index.html`](index.html) and change the folder, picture and words.
+3. Add a line to the table above.
+
+</details>
