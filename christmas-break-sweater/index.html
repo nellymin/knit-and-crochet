@@ -2,121 +2,164 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Christmas Break Sweater</title>
 <meta name="description" content="A chunky neck-down raglan in kid mohair, beige into blue, in your own size.">
 <meta property="og:title" content="Christmas Break Sweater">
 <meta property="og:image" content="https://nellymin.github.io/knit-and-crochet/site/cover.jpg">
 <link rel="icon" href="../site/icon.png">
 <link rel="stylesheet" href="../site/site.css">
-<style>
-section{padding-top:56px}
-main{padding-bottom:80px}
-h2{margin-bottom:16px}
-.first>p{margin:12px 0 24px;max-width:62ch}
-.first .btn{margin-top:24px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 40px;align-items:start}
-.txt{display:grid;gap:16px}
-ul{list-style:none}
-li{padding:4px 0}
-.cols{columns:2;column-gap:40px}.cols li{break-inside:avoid}
-.need li{padding:8px 0;border-bottom:1px solid var(--line)}.need li:first-child{padding-top:0}
-iframe{width:100%;height:min(780px,88vh);min-height:600px;border:1px solid var(--line);border-radius:var(--r);display:block}
-@media(max-width:700px){.two{grid-template-columns:1fr}.cols{columns:1}section{padding-top:48px}.facts{gap:8px 16px}}
-</style>
+<link rel="stylesheet" href="../site/app.css">
+<link rel="stylesheet" href="pattern/pattern.css">
 </head>
-<body>
-<div class="wrap">
-<div class="top"><a href="../">Nelly’s knit &amp; crochet</a><a href="https://github.com/nellymin/knit-and-crochet/tree/main/christmas-break-sweater">GitHub</a></div>
-<main>
-<!-- To change a photo, save the new one over the old file in photos/. -->
-<div class="first">
-<h1>Christmas Break Sweater</h1>
-<p>A roomy raglan in two strands of mohair, knitted in one piece from the neck down. I’m still knitting mine, so for now the photos show the yarn and the swatch.</p>
-<div class="pair">
-<figure><img src="photos/yarn.jpg" width="1200" height="1500" alt="A beige and a blue ball of fluffy mohair yarn"><figcaption>The yarn, with its thin silver thread</figcaption></figure>
-<figure><img src="photos/swatch.jpg" width="1200" height="1500" alt="Knitted swatch that goes from beige through a mix to blue, with a measuring tape"><figcaption>My swatch on 12 mm: beige, one strand of each, blue</figcaption></figure>
-</div>
-<a class="btn" href="click-through/">Open the pattern</a>
-</div>
+<body class="app">
+<header class="head0">
+<h1><a href="../" aria-label="All projects">‹</a>Christmas Break Sweater</h1>
+<nav class="tabs"><a href="#pattern">Pattern</a><a href="#progress">Progress</a><a href="#materials">Materials</a><a href="#moodboard">Moodboard</a></nav>
+</header>
 
-<section class="two">
+<section class="panel" id="tab-pattern">
+<div id="app">
+<header id="hero">
+<div id="top"><button id="bl">All steps</button><button id="bh">Help</button></div>
+<svg id="sw" role="img" aria-label="Your sweater so far"></svg>
+<div id="bar" aria-hidden="true"></div>
+<div id="where"><span id="wp"></span><span id="wn"></span></div>
+<div id="tl"><span id="tc"></span><span id="ts"></span></div>
+</header>
+<div id="main" tabindex="-1"></div>
+<footer id="foot">
+<div class="btns"><button id="undo" aria-label="Undo the last tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 010 11h-3"/></svg><span>Undo</span></button><button id="done"><span></span></button></div>
+<div id="save"><span id="last"></span><span id="sync" role="status"></span></div>
+</footer>
+</div>
+</section>
+
+<section class="panel" id="tab-progress" hidden><div class="sec">
+<!-- Filled in from progress.js -->
+<div class="side" id="now" hidden>
 <div>
-<h2>About the sweater</h2>
+<h2>Where I am now</h2>
 <dl class="facts">
-<dt>Level</dt><dd>Confident beginner</dd>
-<dt>Size</dt><dd>Yours, from five measurements</dd>
-<dt>Mine</dt><dd>About 126 cm around and 59 cm long</dd>
-<dt>Swatch</dt><dd>7 stitches and 9 rows in 10 cm</dd>
-<dt>Stitches</dt><dd>Knit, purl, make one, rib, knit two together</dd>
-<dt>Time</dt><dd>About 22 hours in my size</dd>
+<dt>Done</dt><dd id="now-round"></dd>
+<dt>So far</dt><dd id="now-far"></dd>
+<dt>Next</dt><dd id="now-next"></dd>
+<dt>Updated</dt><dd id="now-day"></dd>
 </dl>
+<p><a href="#nelly">See my round in the pattern</a></p>
 </div>
-<div class="txt">
-<h2 style="margin:0">Mind the armpit</h2>
-<p>I planned my first try from the measurements around my shoulders and upper arm. At round 21 it was tight and only just reached the armpit. My last raglan did the same.</p>
-<p>If you have broad or muscular shoulders, it can happen to you too. Measure the loop from your armpit, up over the shoulder and back. Mine is about 47 cm. The pattern now uses that number, and has you try the top on before the sleeves come off. I haven’t tried on the looser one yet.</p>
 </div>
-</section>
+<div class="side">
+<div>
+<h2>Mind the armpit</h2>
+<p>I planned my first try without the loop from the armpit, up over the shoulder and back. At round 21 it was tight and only just reached the armpit. My last raglan did the same.</p>
+<p>If you have broad or muscular shoulders, it can happen to you too. The pattern now asks for that loop, and has you try the top on before the sleeves come off. I haven’t tried on the looser one yet.</p>
+</div>
+<div>
+<h2>How I got here</h2>
+<p>The swatch is on 12 mm because 15 mm looked too see-through. This one won over <a href="https://github.com/nellymin/knit-and-crochet/tree/main/christmas-break-sweater/designs">13 other stripe ideas</a>. Five rounds with one strand of each colour take it from beige to blue.</p>
+</div>
+</div>
+<figure><img src="photos/swatch.jpg" width="1200" height="1500" loading="lazy" style="max-width:min(100%,440px)" alt="Knitted swatch that goes from beige through a mix to blue, with a measuring tape"><figcaption>My swatch: beige, one strand of each, blue</figcaption></figure>
+</div></section>
 
-<section>
-<h2>The pattern, row by row</h2>
-<p style="margin-bottom:16px">It starts with my measurements. Type yours over them and the whole pattern changes to your size.</p>
-<iframe src="click-through/" title="The pattern, one row at a time" loading="lazy"></iframe>
-<p style="margin-top:10px"><a href="click-through/">Open it full screen</a></p>
-</section>
-
-<section id="materials">
-<h2>What you need</h2>
-<div class="two">
+<section class="panel" id="tab-materials" hidden><div class="sec">
 <div class="pair">
 <figure><img src="photos/yarn-beige.jpg" width="1200" height="1500" loading="lazy" alt="Beige ball with its label, colour 883067"><figcaption><a href="https://ekilden.no/produkt/bellissima-67-lys-camel/">Beige, 67 Lys camel</a></figcaption></figure>
 <figure><img src="photos/yarn-blue.jpg" width="1200" height="1500" loading="lazy" alt="Blue ball with its label, colour 883070"><figcaption><a href="https://ekilden.no/produkt/bellissima-70-chambraybla/">Blue, 70 Chambrayblå</a></figcaption></figure>
 </div>
-<ul class="need">
-<li><a href="https://permin.dk/en/knit/yarn/bellissima-by-permin">Bellissima by Permin</a>, 85% kid mohair, 50 g and about 160 m a ball. I use 3 balls of each colour. The pattern tells you how many for your size.</li>
-<li>12 mm circular needle, 80 cm, for nearly everything</li>
+<div class="side">
+<div>
+<h2>What you need</h2>
+<ul>
+<li><a href="https://permin.dk/en/knit/yarn/bellissima-by-permin">Bellissima by Permin</a>, 85% kid mohair, 50 g and about 160 m a ball. I use 3 of each colour. The pattern tells you how many for your size.</li>
+<li>12 mm circular needle, 80 cm</li>
 <li>9 mm circular needle for the neck and cuffs. Mine is from an <a href="https://addi.de/en/c/knitting/addiclick-needle-sets/">addiClick set</a>.</li>
-<li>4 stitch markers, one of them in another colour</li>
-<li>Scissors, a blunt needle, a measuring tape and some smooth scrap yarn</li>
+<li>4 stitch markers, one in another colour</li>
+<li>Scissors, a blunt needle, a measuring tape and smooth scrap yarn</li>
 <li>4 rubber bands or corks for the needle tips</li>
 </ul>
 </div>
-</section>
+<div>
+<h2>Good to know</h2>
+<dl class="facts">
+<dt>Level</dt><dd>Confident beginner</dd>
+<dt>Stitches</dt><dd>Knit, purl, make one, rib, knit two together</dd>
+<dt>Swatch</dt><dd>7 stitches and 9 rows in 10 cm</dd>
+<dt>My size</dt><dd>About 126 cm around and 59 cm long</dd>
+<dt>Time</dt><dd>About 22 hours in my size</dd>
+</dl>
+<p>The pattern links a video wherever a step is tricky.</p>
+</div>
+</div>
+</div></section>
 
-<section id="stitches">
-<h2>Videos for the tricky parts</h2>
-<ul class="cols">
-<li><a href="https://www.youtube.com/watch?v=D9g6RteUtO4">Knit a swatch in the round</a> <small>Brooklyn Tweed</small></li>
-<li><a href="https://www.knittinghelp.com/video/play/backward-loop-cast-on">Thumb loop</a> <small>KnittingHelp</small></li>
-<li><a href="https://www.youtube.com/watch?v=wtofisZp7EA&amp;t=2559s">Make one right and left</a> <small>handmade by florence</small></li>
-<li><a href="https://www.youtube.com/watch?v=yemycb9abyQ">Join in the round</a> <small>Helen Kennedy Designs</small></li>
-<li><a href="https://elizabethsmithknits.com/2010/06/06/the-great-underarm-divide/">Set the sleeves aside</a> <small>Elizabeth Smith Knits</small></li>
-<li><a href="https://jimmybeanswool.com/blogs/tutorials/pick-up-stitches-for-the-neckband-on-your-top-down-sweater-knitting-tutorial">Pick up the neck</a> <small>Jimmy Beans Wool</small></li>
-<li><a href="https://www.youtube.com/watch?v=IPx89DfxNAM">Soften a colour change</a> <small>Knitting with Linda</small></li>
-<li><a href="https://blog.tincanknits.com/2023/04/12/beginning-a-top-down-sleeve/">Start a sleeve</a> <small>Tin Can Knits</small></li>
-<li><a href="https://www.youtube.com/watch?v=6gtIaM6H7H4">Magic loop</a> <small>Roxanne Richardson</small></li>
-<li><a href="https://www.garnstudio.com/video.php?id=14&amp;lang=en">Knit 2 together</a> and <a href="https://www.garnstudio.com/video.php?id=1893&amp;lang=us">bind off in rib</a> <small>DROPS Design</small></li>
+<!-- Other people’s pictures only come in through their own posts (YouTube’s Share, Embed), never as copied files. MYPZ has no post of its three sweaters to embed. -->
+<section class="panel" id="tab-moodboard" hidden><div class="sec">
+<div>
+<iframe class="film" data-src="https://www.youtube-nocookie.com/embed/XRC50B37lIw" title="Top-down sweater in Mohair So Soft, by Loopy Mango" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<h2>Mohair Top-Down Sweater</h2>
+<p class="by"><a href="https://loopymango.com/collections/sweaters-tops-patterns/products/top-down-sweater-pattern-mohair-so-soft">Loopy Mango</a>, also <a href="https://www.ravelry.com/patterns/library/mohair-top-down-sweater">on Ravelry</a></p>
+<p>A raglan on big needles, with no flat line across the shoulders. This is the shape I wanted.</p>
+</div>
+<div class="side">
+<div>
+<h2>Three sweaters by <a href="https://mypz.nl/en/">MYPZ</a></h2>
+<ul>
+<li><b><a href="https://mypz.nl/en/products/strickanleitung-basic-chunky-mohair-pullover-heliotrope-no15-de">Heliotrope No15</a></b>My favourite: doubled mohair, soft colour changes, full sleeves</li>
+<li><b><a href="https://mypz.nl/en/products/knit-pattern-mypz-basic-chunky-pullover-candy-heat-no15-eng-nl-de">Candy Heat No15</a></b>Two strands held together, thick and fluffy</li>
+<li><b><a href="https://mypz.nl/en/products/knitting-pattern-mypz-light-striped-mohair-pullover-lemonade-no8-eng-nl">Lemonade No8</a></b>Big, calm bands of colour</li>
 </ul>
-</section>
+</div>
+<div>
+<iframe class="film" data-src="https://www.youtube-nocookie.com/embed/hY5UjYiJOBI" title="Ibiza mohair pullover, by MYPZ" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p>Another of theirs, the Ibiza pullover, from <a href="https://www.youtube.com/@mypz999">MYPZ on YouTube</a></p>
+</div>
+</div>
+<div>
+<iframe class="film" data-src="https://www.youtube-nocookie.com/embed/wtofisZp7EA" title="Knit your first sweater, by handmade by florence" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<h2>Knit your first sweater</h2>
+<p class="by"><a href="https://www.youtube.com/@handmadebyflorence">handmade by florence</a></p>
+<p>My first raglan came from this video.</p>
+</div>
+</div></section>
 
-<section class="two">
-<div>
-<h2>Notes</h2>
-<div class="txt">
-<p>There were 14 stripe ideas before this one. The swatch is on 12 mm because 15 mm looked too see-through. Five rounds with one strand of each colour take it from beige to blue.</p>
-<p><a href="https://github.com/nellymin/knit-and-crochet/blob/main/christmas-break-sweater/README.md">How it came about</a><br><a href="https://github.com/nellymin/knit-and-crochet/tree/main/christmas-break-sweater/designs">The stripe ideas</a><br><a href="sweater-3d/">3D preview</a> of the shape and other stripes</p>
-</div>
-</div>
-<div>
-<h2>Moodboard</h2>
-<div class="txt">
-<p>The sweaters I looked at before I cast on, by <a href="https://mypz.nl/en/">MYPZ</a>, <a href="https://loopymango.com/collections/sweaters-tops-patterns/products/top-down-sweater-pattern-mohair-so-soft">Loopy Mango</a> and <a href="https://www.youtube.com/@handmadebyflorence">handmade by florence</a>, with my yarn and swatch.</p>
-<p><a href="moodboard/">See the moodboard</a></p>
-</div>
-</div>
-</section>
-</main>
-</div>
+<div id="toast" role="status"></div>
+<dialog id="dl" aria-label="All steps"><div class="dh"><h2>All steps</h2><button data-x>Close</button></div><div id="secs" role="group" aria-label="Jump to a section"></div><div class="dbox" id="list"></div></dialog>
+<dialog id="dh" aria-label="Help"><div class="dh"><h2>Help</h2><button data-x>Close</button></div><div class="dbox" id="help"><details><summary>Your place, and other devices</summary><div class="bx">
+<p>Your place, notes and measurements are saved in this browser, on this device only. To knit on from another device, type the place code of this one there. Notes don’t move with it.</p>
+<p><b>Your place code now</b></p><span class="code" id="code"></span>
+<label for="ci" style="display:block;margin-top:16px"><b>Code from the other device</b></label><input id="ci" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="b2" id="cgo">Go to that place</button><p id="cm" class="say"></p>
+</div></details>
+<details><summary>Time left</summary><div class="bx"><p>It works like on a Kindle, and a chapter is one part of the sweater. It starts as a guess, then learns your speed from the time between your taps. Long breaks and quick catch-up taps don’t count.</p><p>Drying time after the wash is not included.</p></div></details>
+<details><summary>If a ball ends</summary><div class="bx"><p>Join another ball of the same colour at the start of a round and knit on. If your balls are numbered, beige 1 can replace beige 2 or 3, and blue 3 can replace blue 1 or 2.</p><p>If a strand looks too short for another round, change it before you start the round.</p></div></details>
+<details><summary>I lost count</summary><div class="bx"><ul><li><b>In the top part:</b> count the stitches of one sleeve and of the back. Open “All steps” and look for the round that ends with that many. The next round with new stitches is the one to knit.</li><li><b>On the body or a sleeve:</b> the colour changes help. Mixed yarn starts in round <span data-f="mix"></span>. Count the V stitches in one column from there.</li><li>Then open “All steps”, tap the row you are on, and tap “Move bookmark here”.</li><li>To make counting easy, tie a scrap of yarn around a stitch every 10 rounds.</li></ul></div></details>
+<details><summary>Something looks wrong</summary><div class="bx"><ul><li><b>The count is off in one part:</b> look at the two ends of that part. Usually one new stitch was missed. Add it in the next plain round, at the same end.</li><li><b>You mixed up make one left and right:</b> that only changes which way the stitch leans, not the count. You can leave it.</li><li><b>There is a hole under a new stitch:</b> it was knitted through the wrong side of the loop. Undo that one stitch and knit it through the other side.</li><li><b>Too many stitches:</b> often a strand lifted by accident, or only one of the two strands caught.</li><li><b>The ring is twisted:</b> it cannot be fixed later. Undo to row 6 and join again.</li><li><b>Loose stitches where the magic loop turns:</b> pull the yarn snug on the first 2 stitches of each half, and move the loop by a few stitches now and then.</li><li><b>You changed colour one round early or late:</b> it will not show much. On a sleeve, do the same on the other one.</li><li><b>You have to undo knitting:</b> go slowly, one stitch at a time. Before each new part, thread smooth yarn through all the stitches and leave it there, so you can go back to that round safely.</li></ul></div></details>
+<details><summary>Words</summary><div class="bx"><ul><li><b>Raglan:</b> a sweater with four diagonal lines from the neck to the underarms. You add stitches along those lines.</li><li><b>Make one left, make one right:</b> lift the strand between two stitches and knit it. It adds a stitch that lies flat. The two lean towards the raglan line from both sides.</li><li><b>Row:</b> once across a flat piece. <b>Round:</b> once around a tube.</li><li><b>Marker:</b> a small ring on the needle between two stitches. It shows where a part starts. Slide it across, do not knit it.</li><li><b>Hem:</b> the bottom edge of the sweater. <b>Cuff:</b> the end of the sleeve.</li><li><b>Rib:</b> knit 1, purl 1, over and over. It makes thin, soft columns.</li><li><b>Cast on:</b> make the first loops on the needle. <b>Bind off:</b> close the last row so it cannot unravel.</li><li><b>Pick up:</b> pull new loops through the edge of finished knitting.</li><li><b>Tail:</b> a short end of yarn that you leave hanging and hide later.</li><li><b>Gather:</b> knit stitches together all the way round, so the sleeve narrows into the cuff.</li><li><b>Magic loop:</b> a way to knit a small tube on a long needle.</li></ul></div></details>
+<details><summary>Good to know</summary><div class="bx"><p>The numbers are calculated from your measurements and your swatch. The first top part, knitted without the shoulder loop measurement, came out tight. This version has more room, and nobody has finished a sweater with it yet, in any size. So the page tells you when to try it on.</p><p>Your measurements stay in this browser. Nothing is sent anywhere.</p><p>You count on from the neck, so the body and both sleeves change colour in the same round numbers. That is what makes the colours line up.</p><p>On a computer you can press the space bar for “done”, Backspace for undo, and the left and right arrows to browse.</p><p>If you fly: scissors in hand luggage may have blades of up to 6 cm in the EU and the UK. Knitting needles are allowed in the UK. Elsewhere, ask the airline.</p></div></details>
+<details><summary>Start again from the beginning</summary><div class="bx"><p>This clears your place, choices, notes and measurements in this browser.</p><button class="b2" id="rst">Clear everything</button></div></details>
+</div></dialog>
+<dialog id="zoom" aria-label="Picture"><div class="dh"><h2>Picture</h2><button data-x>Close</button></div><div class="z"></div></dialog>
+<dialog id="ask"><h2></h2><p></p><div></div></dialog>
+
+<script src="progress.js"></script>
+<script>
+if (typeof PROGRESS !== 'undefined') {
+  const P = PROGRESS, set = (id, t) => { document.getElementById(id).textContent = t; };
+  set('now-round', `Round ${P.round}, ${P.stitches} stitches`); set('now-far', P.soFar); set('now-next', P.next); set('now-day', P.day);
+  if (P.photo) {
+    const img = new Image(), fig = document.createElement('figure'); img.src = 'photos/' + P.photo; img.alt = P.photoAlt;
+    fig.append(img); document.getElementById('now').prepend(fig);
+  }
+  document.getElementById('now').hidden = false;
+}
+</script>
+<script src="../site/tabs.js"></script>
+<script src="pattern/size.js"></script>
+<script src="pattern/steps.js"></script>
+<script src="pattern/sweater.js"></script>
+<script src="pattern/chart.js"></script>
+<script src="pattern/pictures.js"></script>
+<script src="pattern/app.js"></script>
 </body>
 </html>

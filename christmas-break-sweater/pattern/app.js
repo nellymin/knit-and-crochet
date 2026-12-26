@@ -1,5 +1,6 @@
 {
-const $ = i => document.getElementById(i), KEY = 'sweater-rows-2';
+const $ = i => document.getElementById(i), KEY = 'sweater-rows-2'; // visitors' places are saved under this name, so it stays
+const IMG = { yarn: 'photos/yarn.jpg', swatch: 'photos/swatch.jpg' }, open = () => !$('app').closest('[hidden]'); // open: the Pattern tab is showing
 const esc = t => String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const ALT = { caston: 'Stitches cast on a needle', make1: 'How to make one', thumb: 'How to make a thumb loop', marker: 'What to do at each marker', join: 'How new stitches close the front of the neck', split: 'The sleeves wait on scrap yarn, the body stays on the needle', neckrib: 'Where to pick up the loops', neck: 'Pick up loops all around the neck', rib: 'A knit stitch looks like a V, a purl stitch like a bump', magic: 'Magic loop: half of the stitches in front, half behind', magicneck: 'Magic loop at the neck', bindoff: 'Binding off closes the edge', balls: 'Which two balls to hold', measure: 'Where to measure', yarn: 'The beige and blue mohair', swatch: 'Nelly’s swatch, with the mixed rows in the middle', gap: 'Measure from the edge of the knitting to 2 cm below the armpit' };
 
@@ -8,7 +9,7 @@ const fresh = () => ({ v: 1, at: 0, cur: 'p0', m: { ...NELLY }, ch: {}, notes: {
 let st = fresh(), S = [], C = {}, view = null, edge = {}, sig = '', canStore = true;
 const okState = o => o && typeof o === 'object' && o.v === 1 && typeof o.cur === 'string';
 const clean = o => ({ ...fresh(), ...JSON.parse(JSON.stringify(o)) });
-const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ st })); canStore = true; } catch { canStore = false; } try { location.replace('#' + placeCode()); } catch {} };
+const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ st })); canStore = true; } catch { canStore = false; } try { if (open()) history.replaceState(null, '', '#' + placeCode()); } catch {} };
 const LET = { rib6: 'r', plain: 'p', rib3: 's' }, TEL = { r: 'rib6', p: 'plain', s: 'rib3' };
 const FITC = { close: 'c', loose: 'l', extra: 'x' }, sizeCode = m => [m.around, m.arm, m.loop, m.reach, m.length, m.wide || 0, m.st, m.rows, FITC[m.fit]].join('_');
 const placeCode = () => [st.cur, C.top, C.mix, C.body, LET[C.hem], C.full ? 'f' : 'n', C.sleeve, C.neck === 'rib' ? 'r' : 'g'].join('-').replace(/^(s\d)-/, '$1+') + '~' + sizeCode(st.m);
@@ -57,6 +58,8 @@ function sweater(i) {
   let L = null; for (let j = i - 1; j >= 0 && !L; j--) { const s = S[j]; if (s.part === 'neck') continue; if (/^y[1-5]$/.test(s.id)) break; if (/^s\d-x|^h99/.test(s.id)) break; L = edge[s.id]; }
   $('sw').querySelector('#ndl').innerHTML = (L || []).map(q => `<path class="nd" d="${SW.pathOf(q)}"/>`).join('');
 }
+// Nelly's own round, from ../progress.js. It shows only in Nelly's size, and never moves the bookmark
+const WIP = typeof PROGRESS === 'undefined' ? null : PROGRESS, wipAt = () => WIP && isNelly(st.m) ? idx(WIP.step) : -1;
 const list = (t, a) => a && a.length ? (t === 'ol' ? '<ol class="st">' : '<ul class="li">') + a.map(x => `<li>${x}</li>`).join('') + `</${t}>` : '';
 const art = k => { const p = PIC.make(k, C); return p ? `<svg class="dr" viewBox="0 0 800 ${p.h}" role="img" aria-label="${ALT[k]}">${p.svg}</svg>` : `<img src="${IMG[k]}" width="1200" height="1500" alt="${ALT[k]}">`; };
 const pic = k => `<figure${IMG[k] ? ' class="ph"' : ''}><button data-z="${k}" aria-label="Enlarge: ${ALT[k]}">${art(k)}</button></figure>`;
@@ -74,6 +77,7 @@ function sizeStep() {
   const lock = at() > idx('y0') || isDone(), off = lock ? ' disabled' : '', mine = !isNelly(st.m);
   let o = `<h2 class="q">${mine ? 'Your measurements' : 'Nelly’s measurements'}</h2>`;
   if (!lock) o += `<div class="who"><button data-w="nelly" aria-pressed="${!mine}">Nelly’s</button><button data-w="mine" aria-pressed="${mine}">Mine</button></div>`;
+  if (wipAt() >= 0) o += `<p class="her">Nelly has finished round ${WIP.round} (${WIP.day}). <button data-her>Look at that round</button></p>`;
   o += `<p class="lead">${lock ? 'You are already knitting this size, so it is locked. To change it, start again from the beginning, under Help.' : mine ? 'The whole pattern now follows these numbers.' : 'This is the size Nelly is knitting. Type over any number, and the whole pattern changes to fit you.'}</p>` + pic('measure') + '<div class="ms">';
   for (const [k, n, name, hint] of MS) { o += field(k, `<i>${n}</i>`, name, hint, 'cm', off); if (k === 'loop') o += `<div class="mz tip"><b>Don’t skip number 3</b>Nelly’s first top part was planned without it. At round 21 it was tight and only just reached the armpit. If you have broad or muscular shoulders, this number matters most.</div>`; }
   o += `</div><p class="hd">How should it fit?</p><div class="fit">${Object.keys(FITN).map(k => `<button data-fit="${k}" aria-pressed="${st.m.fit === k}"${off}>${FITN[k]}</button>`).join('')}</div>`;
@@ -91,6 +95,7 @@ function body(i) {
   let o = `<div class="head"><h2 class="${s.kind !== 'row' ? 'q' : s.big.length > 9 ? 'long' : ''}">${s.kind === 'row' ? s.big : s.title}</h2>`;
   if (s.kind === 'row' && s.end) o += `<p class="cnt">stitches at the end<b>${s.end}</b></p>`;
   o += '</div>' + yarnRow(s);
+  if (i === wipAt()) o += `<p class="her"><b>Nelly is here.</b> This round was finished on ${WIP.day}.</p>`;
   if (s.lead) o += `<p class="lead">${s.lead}</p>`;
   // the whole row on one needle; if its stitches get too small to count on this screen, each part follows once more, larger
   let near = null, dir = '';
@@ -181,9 +186,10 @@ function back() {
   lastTap = 0; change(() => { st.cur = S[i - 1].id; st.t = (st.t || []).filter(x => x[0] !== st.cur); st.last = null; }); render(true); toast(`Back to ${S[at()].title}`);
 }
 $('done').onclick = go; $('undo').onclick = back;
-addEventListener('keydown', e => { if (e.repeat || /INPUT|TEXTAREA|BUTTON|SUMMARY|A/.test(e.target.tagName) && e.target.id !== 'done' || document.querySelector('dialog[open]')) return; if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); go(); } if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { e.preventDefault(); look(e.code === 'ArrowLeft' ? -1 : 1); } if (e.code === 'Backspace') { e.preventDefault(); back(); } });
+addEventListener('keydown', e => { if (!open() || e.repeat || /INPUT|TEXTAREA|BUTTON|SUMMARY|A/.test(e.target.tagName) && e.target.id !== 'done' || document.querySelector('dialog[open]')) return; if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); go(); } if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { e.preventDefault(); look(e.code === 'ArrowLeft' ? -1 : 1); } if (e.code === 'Backspace') { e.preventDefault(); back(); } });
 $('main').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if ('her' in b.dataset) { look(wipAt() - (view === null ? at() : view)); return; }
   if (b.dataset.j) { jump(+b.dataset.j); return; }
   if (b.dataset.g) { look(+b.dataset.g); return; }
   const i = view === null ? at() : view, s = S[i];
@@ -205,6 +211,7 @@ function size(m, keep) {
   if (!keep) { render(); $('main').scrollTop = y; }
   else { // someone is typing: change the words around the fields, never the fields
     const box = document.createElement('div'); box.innerHTML = sizeStep();
+    { const a = $('main').querySelector('.her'); if (a) a.hidden = wipAt() < 0; }
     for (const q of ['h2', '.lead', '.who', '#res']) $('main').querySelector(q).innerHTML = box.querySelector(q).innerHTML;
     sweater(at()); $('done').firstChild.textContent = S[0].btn;
   }
@@ -222,7 +229,7 @@ $('main').addEventListener('input', e => {
 // ---------- all steps
 $('bl').onclick = () => {
   const cur = at(); let o = '';
-  for (const [p, t] of PARTS) { o += `<h3 id="sec-${p}">${t}</h3>`; S.forEach((s, i) => { if (s.part === p) o += `<button data-i="${i}" class="${i < cur ? 'dn' : i === cur ? 'now' : ''} y-${s.yarn || ''}"><span class="dot"></span><span>${s.title}${i === cur ? RIB : ''}</span><span>${s.end ? s.end + ' stitches' : ''}</span></button>`; }); }
+  for (const [p, t] of PARTS) { o += `<h3 id="sec-${p}">${t}</h3>`; S.forEach((s, i) => { if (s.part === p) o += `<button data-i="${i}" class="${i < cur ? 'dn' : i === cur ? 'now' : ''} y-${s.yarn || ''}"><span class="dot"></span><span>${s.title}${i === cur ? RIB : ''}${i === wipAt() ? '<span class="her">Nelly is here</span>' : ''}</span><span>${s.end ? s.end + ' stitches' : ''}</span></button>`; }); }
   $('secs').innerHTML = PARTS.map(([p, t]) => `<button data-s="${p}">${t}</button>`).join('');
   $('list').innerHTML = '<p style="margin-bottom:18px">Tap a step to look at it. Your bookmark stays where it is until you tap “Move bookmark here”.</p>' + o; $('dl').showModal();
   const n = $('list').querySelector('.now'); n ? n.scrollIntoView({ block: 'center' }) : 0;
@@ -238,7 +245,7 @@ function ask(h, p, bs) { const d = $('ask'); d.querySelector('h2').textContent =
 $('rst').onclick = () => ask('Clear everything?', 'Your place, choices and notes will be gone.', [['Keep my place', () => {}], ['Clear everything', () => { view = null; change(() => { st = fresh(); }); $('dh').close(); render(true); }]]);
 
 const typing = () => /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '') && $('main').contains(document.activeElement);
-let rz, wide = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== wide && !typing()) { wide = innerWidth; const y = $('main').scrollTop; render(); $('main').scrollTop = y; } }, 150); }); // the row is drawn to fit the width
+let rz, wide = innerWidth; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (open() && innerWidth !== wide && !typing()) { wide = innerWidth; const y = $('main').scrollTop; render(); $('main').scrollTop = y; } }, 150); }); // the row is drawn to fit the width
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 let lock; async function wake() { try { lock = await navigator.wakeLock.request('screen'); } catch {} } // keeps the screen on where the browser allows it
 
@@ -246,5 +253,11 @@ let lock; async function wake() { try { lock = await navigator.wakeLock.request(
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && okState(o.st)) st = clean(o.st); } catch { canStore = false; }
 if (!canStore || !st.at) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.m = h.m; st.ch = h.ch; } }
 if (!st.m || plan(st.m).err) st.m = { ...NELLY };
-rebuild(); render(true); local(); wake();
+rebuild(); render(true); wake();
+function arrive() { // the Pattern tab opens; #nelly shows Nelly's own round
+  if (!open()) return;
+  const y = $('main').scrollTop, her = location.hash === '#nelly' && wipAt() >= 0; if (her) view = wipAt() === at() ? null : wipAt();
+  render(her); if (!her) $('main').scrollTop = y; local();
+}
+addEventListener('tab', arrive); arrive();
 }

@@ -1,22 +1,17 @@
 <p align="center">
-<a href="https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/"><img src="site/cover.jpg" alt="Open the Christmas Break Sweater pattern and knit it row by row"></a>
+<a href="https://nellymin.github.io/knit-and-crochet/"><img src="site/cover.jpg" alt="Open the website"></a>
 </p>
 
-<h3 align="center">
-<a href="https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/">Knit it row by row</a>
-&nbsp;·&nbsp;
-<a href="https://nellymin.github.io/knit-and-crochet/">See the website</a>
-</h3>
+<h3 align="center"><a href="https://nellymin.github.io/knit-and-crochet/">Open the website</a></h3>
 
-| Piece | | |
-|---|---|---|
-| **[Christmas Break Sweater](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)** | On the needles | [Click-through pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/) · [3D](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/sweater-3d/) · [Written pattern](christmas-break-sweater/pattern.md) · [How it came about](christmas-break-sweater/README.md) |
+- **[Christmas Break Sweater](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)**: what I’m knitting now. Round 25 is done (26 December). [How it came about](christmas-break-sweater/README.md)
+- **[Asymmetric scarf](https://nellymin.github.io/knit-and-crochet/asymmetric-scarf/)**: a pattern for a friend to knit. It hasn’t been knitted yet.
 
 <details>
-<summary>Adding a piece</summary>
+<summary>Adding a project</summary>
 
-1. Make a folder for it, with its own `index.html`. The one in `christmas-break-sweater` is a good start.
-2. Copy the `<article class="piece">` block in [`index.html`](index.html) and change the folder, picture and words.
-3. Add a line to the table above.
+1. Copy the `asymmetric-scarf` folder. `index.html` is its one page, with tabs, and `pattern.js` holds the steps. The fields are explained at the top of [`site/steps.js`](site/steps.js).
+2. Copy an `<article class="piece">` block in [`index.html`](index.html) and change the folder, picture and words.
+3. Add a line to the list above.
 
 </details>

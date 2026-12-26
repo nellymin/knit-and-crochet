@@ -1,4 +1,4 @@
-/* One small design system for every page. The pattern (click-through/source/page.html) uses the same values.
+/* One small design system for every page. app.css adds the tabs of a project page.
    Text: 36 title, 20 heading, 17 text, 15 small print, in two weights. Colour: ink, grey, the blue and the beige of the yarn. One button, one corner, spacing in steps of 4. */
 @font-face{font-family:"Libre Franklin";src:url(libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#242424;--soft:#5C5C5C;--line:#DDD;--blue:#56669E;--blue2:#43517F;--beige:#BCAB98;--red:#A8402B;--r:6px}

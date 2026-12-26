@@ -1,0 +1,31 @@
+/* The step-by-step pattern of any project. It goes on top of site.css and app.css. */
+#steps{height:100%;display:flex;flex-direction:column}
+.where button,.sheet header button{min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:.15em;white-space:nowrap}
+.col{width:min(600px,100% - 40px);margin-inline:auto}
+.parts{display:flex;gap:4px}.parts i{height:4px;background:var(--line);display:block;overflow:hidden}.parts b{display:block;height:100%;background:var(--blue)}
+.where{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;color:var(--soft);}
+#main{flex:1;overflow:auto;padding-bottom:32px}
+#main h2{font-size:30px;line-height:1.2;margin-top:24px}
+#main .say{margin-top:12px;font-size:20px;line-height:1.45;text-wrap:pretty}
+#main p.text{margin-top:16px;text-wrap:pretty}
+#main .note{margin-top:16px;color:var(--soft);text-wrap:pretty}
+#main .left{color:var(--soft);font-size:15px;margin-top:4px}
+#main ul,#main ol{margin-top:16px;padding-left:22px}#main li{padding:4px 0}
+#main figure{margin-top:24px}#main figure svg,#main figure img{display:block;width:100%;max-width:440px;height:auto}
+#main .vid{margin-top:20px}
+#main .next{margin-top:24px;font-size:15px;color:var(--soft)}.next b{color:var(--ink)}
+.peek{background:var(--blue);color:#fff;font-size:15px;padding:10px 0}.peek[hidden]{display:none}
+.foot{border-top:1px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom));background:#fff}
+.foot .col{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.foot button{min-height:56px;border:1px solid var(--line);border-radius:var(--r);padding:8px 16px;font-weight:600;line-height:1.3}
+.foot #done{background:var(--blue);border-color:var(--blue);color:#fff}.foot #done:hover{background:var(--blue2)}
+.foot #undo{min-width:100px}.foot #kept{grid-column:1/-1;text-align:right;font-size:15px;line-height:1.2;color:var(--soft)}
+.foot button:disabled{opacity:.4;cursor:default}
+.foot #enough{grid-column:1/-1;min-height:48px;color:var(--blue);border-color:var(--blue)}.foot [hidden]{display:none}
+.sheet{border:0;padding:0;width:min(520px,100%);height:100%;max-height:100%;margin:0 0 0 auto;color:inherit;background:#fff}.sheet::backdrop{background:#0006}
+.sheet header{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 20px;border-bottom:1px solid var(--line)}
+.sheet .in{padding:8px 20px 40px}.sheet h3{margin:24px 0 8px}
+.sheet .in button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:46px;align-items:center;text-align:left;border-bottom:1px solid var(--line)}
+.sheet .in button.past{color:var(--soft)}.sheet .in button.now{font-weight:600}.sheet .in button small{white-space:nowrap}
+.sheet .in button.now small{color:var(--red);font-weight:600}
+.sheet .in button.again{margin-top:32px;border:1px solid var(--line);border-radius:var(--r);padding:0 16px;justify-content:center;font-weight:600}
