@@ -1,5 +1,5 @@
 // The step-by-step pattern for any pattern: one step or row at a time, and the place is kept in this browser.
-// The pattern itself is the PATTERN object in the project's own pattern.js:
+// The pattern itself is the PATTERN object in the project's own click-through/pattern.js:
 //   { id, name, parts: [{ name, steps: [step, ...] }], pics: { key: { svg or src, alt } } }
 // step: { id, title, say, text, list: [], ol: [], pic, note, videos: [[address, words]], button }
 //   rows: 12          tap once per row, 12 times. first: 5 starts at Row 5. word: 'Round' instead of 'Row'
@@ -71,7 +71,7 @@
     $('sheet').close(); render(true);
   };
   $('close').onclick = () => $('sheet').close();
-  addEventListener('keydown', e => { if (e.repeat || $('steps').closest('[hidden]') || $('sheet').open || /BUTTON|A/.test(e.target.tagName)) return; if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); done(); } if (e.code === 'Backspace') undo(); });
+  addEventListener('keydown', e => { if (e.repeat || $('sheet').open || /BUTTON|A/.test(e.target.tagName)) return; if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); done(); } if (e.code === 'Backspace') undo(); });
   const wake = async () => { try { await navigator.wakeLock.request('screen'); } catch {} }; // keeps the screen on where the browser allows it
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   render(true); wake();

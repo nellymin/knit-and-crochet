@@ -1,0 +1,13 @@
+/* A project page: what it is, what you need and what is around it, as close to one view as it gets. It goes on top of site.css. */
+.wrap{width:min(1160px,100% - 40px)}.top{margin-bottom:32px}
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 48px;padding-bottom:56px;align-items:start}
+.about{display:grid;gap:16px;justify-items:start}
+.about .btn{font-size:20px;padding:16px 32px;margin-top:8px}
+.project h2{margin-bottom:12px}.project p+p{margin-top:12px}
+.project ul{list-style:none}.project li{padding:8px 0;border-bottom:1px solid var(--line)}.project li:first-child{padding-top:0}.project li:last-child{border:0}
+.pair{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.pair img{width:100%;aspect-ratio:1;object-fit:cover}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.films p{font-size:15px;line-height:1.45}
+.film{width:100%;aspect-ratio:16/9;border:0;display:block;background:#eee;margin-bottom:8px}
+.films .by{font-size:17px;font-weight:600;margin-bottom:4px}.films p+p{margin-top:0}
+.draw{border:1px solid var(--line);border-radius:var(--r);padding:32px 24px}.draw svg{display:block;width:100%;height:auto}
+@media(max-width:700px){.top{margin-bottom:24px}.project{grid-template-columns:minmax(0,1fr);gap:32px}.about .btn{width:100%}.films{grid-template-columns:1fr}.films p{font-size:17px}.films .by{font-size:20px}.draw{padding:20px 12px}}

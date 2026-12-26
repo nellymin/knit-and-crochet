@@ -10,7 +10,7 @@
 <details>
 <summary>Adding a project</summary>
 
-1. Copy the `asymmetric-scarf` folder. `index.html` is its one page, with tabs, and `pattern.js` holds the steps. The fields are explained at the top of [`site/steps.js`](site/steps.js).
+1. Copy the `asymmetric-scarf` folder. `index.html` is the project page, and `click-through/pattern.js` holds the steps of the instructions. The fields are explained at the top of [`site/steps.js`](site/steps.js).
 2. Copy an `<article class="piece">` block in [`index.html`](index.html) and change the folder, picture and words.
 3. Add a line to the list above.
 

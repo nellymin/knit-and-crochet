@@ -1,9 +1,12 @@
-/* The step-by-step pattern of any project. It goes on top of site.css and app.css. */
-#steps{height:100%;display:flex;flex-direction:column}
-.where button,.sheet header button{min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:.15em;white-space:nowrap}
+/* The step-by-step pattern of any project. It goes on top of site.css. */
+html{height:100%}body{overflow:hidden}[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.bar{border-bottom:1px solid var(--line);margin-bottom:12px}.bar .col{display:flex;align-items:center;justify-content:space-between;min-height:56px}.bar a{font-weight:600;color:inherit;text-decoration:none}.bar a:hover{text-decoration:underline}
+#steps{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.bar button,.sheet header button{min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:.15em;white-space:nowrap}
 .col{width:min(600px,100% - 40px);margin-inline:auto}
 .parts{display:flex;gap:4px}.parts i{height:4px;background:var(--line);display:block;overflow:hidden}.parts b{display:block;height:100%;background:var(--blue)}
-.where{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;color:var(--soft);}
+.where{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;color:var(--soft);margin-top:8px}
 #main{flex:1;overflow:auto;padding-bottom:32px}
 #main h2{font-size:30px;line-height:1.2;margin-top:24px}
 #main .say{margin-top:12px;font-size:20px;line-height:1.45;text-wrap:pretty}

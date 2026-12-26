@@ -6,9 +6,9 @@
 
 A roomy raglan with a round neck, knitted in one piece from the neck down. It is beige at the top and blends into blue just under the arms.
 
-The [website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/) has the pattern row by row in your own size, Nelly’s progress, the materials and the moodboard. The [written pattern](pattern.md) is the first version, in one size, and came out tight.
+The [website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/) has the pattern row by row in your own size, the materials and the moodboard. The [written pattern](pattern.md) is the first version, in one size, and came out tight.
 
-**Where it is now (26 December):** round 25 is done, 140 stitches, the top all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/#nelly). Next is trying it on, to see how many more rounds it needs before the sleeves come off. The first version came out tight. The pattern on the website is a looser one, which has not been tried on yet.
+**Where it is now (26 December):** round 25 is done, 140 stitches, the top all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). Next is trying it on, to see how many more rounds it needs before the sleeves come off. The first version came out tight. The pattern on the website is a looser one, which has not been tried on yet.
 
 ## How it came about
 
@@ -65,6 +65,6 @@ At round 21 the top was tight and only just reached the armpit. It had been plan
 
 ## The files
 
-The website is plain files with nothing to build. The sizes are worked out in [`pattern/size.js`](pattern/size.js) and the rows in [`pattern/steps.js`](pattern/steps.js). `node pattern/test.js` checks that the stitch counts add up for many sizes and every combination of choices. Where the knitting is now is in [`progress.js`](progress.js).
+The website is plain files with nothing to build. The sizes are worked out in [`click-through/size.js`](click-through/size.js) and the rows in [`click-through/steps.js`](click-through/steps.js). `node click-through/test.js` checks that the stitch counts add up for many sizes and every combination of choices. Where the knitting is now is in [`progress.js`](progress.js).
 
 The photos show the real yarn and swatch. The other pictures are computer drawings.
