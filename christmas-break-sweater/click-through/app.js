@@ -32,10 +32,10 @@ function rebuild() {
   C = settle({ m: st.m, ...st.ch });
   S = build(C);
   if (idx(st.cur) < 0) { // the row no longer exists after a changed choice: go to the choice that follows it
-    const m = st.cur.match(/^(y|b|s1-|s2-)(\d+)$/), late = m && m[1] === 'b' && +m[2] > C.top + C.mix;
-    st.cur = m ? { y: 'k0', b: late ? 'c2' : 'b' + (C.top + 1), 's1-': 'c5', 's2-': 's2-g' }[m[1]] : /^h\d/.test(st.cur) ? 'h99' : /^k\d|^n2/.test(st.cur) ? 'n3' : S[0].id;
+    const m = st.cur.match(/^(y|b|s1-|s2-)(\d+)$/), late = m && m[1] === 'b' && +m[2] > C.top + 1 + C.mix;
+    st.cur = m ? { y: 'b' + (C.top + 1), b: late ? 'c2' : 'b' + (C.top + 1), 's1-': 'c5', 's2-': 's2-g' }[m[1]] : /^h\d/.test(st.cur) ? 'h99' : /^k\d|^n2/.test(st.cur) ? 'n3' : S[0].id;
   }
-  document.querySelectorAll('[data-f=mix]').forEach(e => { e.textContent = C.top + 1; });
+  document.querySelectorAll('[data-f=mix]').forEach(e => { e.textContent = C.top + 2; });
 }
 const at = () => idx(st.cur), isDone = () => st.cur === 'fin';
 function change(fn) { fn(); st.at = Date.now(); rebuild(); local(); }
@@ -251,6 +251,9 @@ let lock; async function wake() { try { lock = await navigator.wakeLock.request(
 // ---------- start
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && okState(o.st)) st = clean(o.st); } catch { canStore = false; }
 if (!canStore || !st.at) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.m = h.m; st.ch = h.ch; } }
+// the neck used to come before the body. Whoever stopped there goes on with the round after it
+if (st.v === 1 && st.at && !st.order && /^(k\d|n\d|t2)$/.test(st.cur)) st.cur = 'b' + (settle({ m: st.m, ...st.ch }).top + 1);
+st.order = 2;
 if (!st.m || plan(st.m).err) st.m = { ...NELLY };
 rebuild(); if (location.hash === '#nelly' && wipAt() >= 0 && wipAt() !== at()) view = wipAt(); // the link to Nelly's own round
 render(true); local(); wake();

@@ -8,7 +8,7 @@ A roomy raglan with a round neck, knitted in one piece from the neck down. It is
 
 The [website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/) has the pattern row by row in your own size, the materials and the moodboard. The [written pattern](pattern.md) is the first version, in one size, and came out tight.
 
-**Where it is now (26 December):** round 25 is done, 140 stitches, the top all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). I tried it on, and it needs a few more rounds before the sleeves come off. The first version came out tight. The pattern on the website is a looser one, tried on down to round 25 so far.
+**Where it is now (26 December):** round 28 is done. The sleeves are off the needle and the body is joined, 88 stitches, still all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). Next comes the blend into blue. The neck comes last. The first version came out tight. The pattern on the website is a looser one, tried on after round 25.
 
 ## How it came about
 
@@ -38,7 +38,7 @@ The beige end is narrower because the strands carried across the back were too s
 
 The first shape had straight shoulders and a wide, flat neck. It became a raglan with a round neck, which slopes over the shoulders and has no seams there. Knitting from the neck down means you can try it on as you go, and make it longer or shorter at the end.
 
-The colours change at the same round numbers on the body and the sleeves, so the bands line up when your arms hang down.
+The colours change at the same round numbers on the body and the sleeves, so the bands line up when your arms hang down. The round that joins the body under the arms is still beige, and so is the first round of each sleeve. That way the join hardly shows.
 
 ### 5. The blend
 

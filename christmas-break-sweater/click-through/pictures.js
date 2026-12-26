@@ -101,7 +101,7 @@ const PIC = (() => {
     },
     balls: () => {
       const pair = (x, y, head, note, a, b) => text(x, y, head) + text(x, y + 38, note, { small: 1 }) + ball(x - 58, y + 100, ...a) + ball(x + 58, y + 100, ...b) + text(x, y + 111, '+');
-      return [590, pair(210, 34, 'Beige', 'top part, neck edge', ['s', 2], ['s', 3]) + pair(590, 34, 'Mixed', 'body and sleeves', ['b', 3], ['s', 1]) + pair(400, 234, 'Blue', 'body and hem', ['b', 1], ['b', 2]) + pair(210, 434, 'Blue', 'first sleeve', ['b', 3], ['b', 1]) + pair(590, 434, 'Blue', 'second sleeve', ['b', 3], ['b', 2])];
+      return [590, pair(210, 34, 'Beige', 'top, sleeve starts, neck', ['s', 2], ['s', 3]) + pair(590, 34, 'Mixed', 'body and sleeves', ['b', 3], ['s', 1]) + pair(400, 234, 'Blue', 'body and hem', ['b', 1], ['b', 2]) + pair(210, 434, 'Blue', 'first sleeve', ['b', 3], ['b', 1]) + pair(590, 434, 'Blue', 'second sleeve', ['b', 3], ['b', 2])];
     },
     measure: () => {
       const w = 9, tape = (d, k = w) => line(d, '#fff', k + 7) + line(d, BLUE, k), behind = d => line(d, BLUE, 5, 'stroke-dasharray="3 13"'), end = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="${BLUE}" stroke="#fff" stroke-width="4"/>`;

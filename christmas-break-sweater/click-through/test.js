@@ -1,7 +1,7 @@
 // Run with: node test.js
 // Knits every pattern on paper, stitch by stitch, for many bodies, and checks that the counts add up.
 const assert = require('assert'), T = require('./steps.js'), { CH } = require('./chart.js'), SW = require('./sweater.js');
-const { build, settle, left, learn, pace, work, span } = T, { plan, metres, NELLY, LIMITS } = require('./size.js');
+const { build, settle, left, learn, pace, work, span } = T, { plan, narrow, metres, NELLY, NELLY_TOP, LIMITS } = require('./size.js');
 
 function knit(c) {
   const S = build(c), Z = c.Z, by = id => S.find(s => s.id === id), J = JSON.stringify(c.m) + JSON.stringify({ ...c, Z: 0, m: 0 });
@@ -25,8 +25,9 @@ function knit(c) {
   }
   // both fronts, both sleeves and the back stay in step, and the colours line up on body and sleeves
   assert.equal(Z.at(c.top).b, Z.b); assert.equal(Z.at(c.top).s, Z.s); assert.equal(Z.at(c.top).f, Z.b, J); assert.equal(Z.count(Z.try), Z.count(c.top), J);
-  for (let r = c.top + 1; r <= Math.min(c.body, c.sleeve); r++) for (const p of ['b', 's1-', 's2-']) assert.equal(by(p + r).yarn, r <= c.top + c.mix ? 'mx' : 'bl', J);
-  const y = metres(Z, c); if (Z.named) assert(Math.max(y.beige1, y.blue12, y.blue3) <= 160, J + JSON.stringify(y));
+  for (let r = c.top + 1; r <= Math.min(c.body, c.sleeve); r++) for (const p of ['b', 's1-', 's2-']) assert.equal(by(p + r).yarn, r === c.top + 1 ? 'bb' : r <= c.top + 1 + c.mix ? 'mx' : 'bl', J);
+  assert(S.findIndex(s => s.id === 'k0') > S.findIndex(s => s.id === 's2-x'), 'the neck comes last');
+  const y = metres(Z, c); if (Z.named) assert(Math.max(y.beige1 + 25, y.blue12, y.blue3) <= 160, J + JSON.stringify(y));
   assert(2 * y.beige23 + y.beige1 <= 160 * Z.balls.s && 2 * y.blue12 + y.blue3 <= 160 * Z.balls.b, 'yarn ' + J + JSON.stringify([Z.balls, y]));
   // the finished size against the body
   const cm = n => n / Z.g; assert(cm(Z.body) >= c.m.around + 1 && cm(Z.body) <= Math.max(c.m.around, c.m.wide) + 32, 'body ' + J); assert(cm(Z.arm) >= c.m.arm + 11 && cm(Z.arm) <= c.m.arm + 28, 'arm ' + J);
@@ -34,8 +35,8 @@ function knit(c) {
   return S;
 }
 // 1 Nelly's size, as in the plan for the looser version
-{ const c = settle({}), Z = c.Z, y = metres(Z, { ...c, neck: 'rib' }); assert.deepEqual([Z.co, Z.S, Z.b, Z.s, Z.u, Z.body, Z.arm, c.body, c.sleeve, Z.cuff, Z.flat, Z.rib], [32, 26, 40, 30, 4, 88, 34, 44, 46, 20, 48, 44]);
-  assert.deepEqual(Object.values(y).map(Math.round), [155, 45, 137, 119]); assert(build(c).find(s => s.id === 's1-36').dec); }
+{ const c = settle({}), Z = c.Z, y = metres(Z, { ...c, top: 26, neck: 'rib' }); assert.deepEqual([Z.co, Z.S, Z.b, Z.s, Z.u, Z.body, Z.arm, c.body, c.sleeve, Z.cuff, Z.flat, Z.rib], [32, NELLY_TOP, 40, 30, 4, 88, 34, 44, 46, 20, 48, 44]);
+  assert.deepEqual(Object.values(y).map(Math.round), [162, 49, 130, 115]); assert(build(c).find(s => s.id === 's1-' + narrow(Z, c)[0]).dec); }
 // 2 ordinary bodies, XS to 5X, with every choice
 const BODY = { XXS: [86, 22, 36, 66, 50], XS: [94, 24, 38, 67, 52], S: [102, 27, 41, 70, 55], M: [110, 30, 44, 73, 57], L: [120, 34, 48, 75, 62], XL: [130, 38, 52, 77, 64], '2X': [139, 42, 55, 78, 65], '3X': [148, 45, 58, 79, 66], '4X': [157, 48, 61, 80, 67], '5X': [166, 51, 64, 81, 68], 'broad shoulders': [130, 38, 54, 84, 66], 'long arms': [104, 26, 41, 80, 58], 'full arms': [112, 42, 50, 72, 58], 'narrow shoulders, wide hips': [102, 30, 42, 70, 58, 118], tall: [118, 32, 47, 86, 72], 'small and cropped': [94, 26, 38, 64, 48] };
 let n = 0; const out = [];

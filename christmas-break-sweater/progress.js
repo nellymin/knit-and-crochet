@@ -3,9 +3,9 @@
 // photo: a picture of the knitting lying flat, saved in photos/, such as 'now.jpg'. Leave it empty and no picture shows. next: one sentence for the project page.
 const PROGRESS = {
   date: '2026-12-26',
-  round: 25,
-  step: 'y25',
-  next: 'I tried it on, and it needs a few more rounds before the sleeves come off.',
+  round: 28,
+  step: 'b28',
+  next: 'The sleeves are off the needle and the body is joined. Next comes the blend into blue.',
   photo: '',
   photoAlt: 'The sweater so far, lying flat'
 };
