@@ -8,7 +8,7 @@ A roomy raglan with a round neck, knitted in one piece from the neck down. It is
 
 The [website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/) has the pattern row by row in your own size, the materials and the moodboard. The [written pattern](pattern.md) is the first version, in one size, and came out tight.
 
-**Where it is now (26 December):** round 28 is done. The sleeves are off the needle and the body is joined, 88 stitches, still all in beige. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). Next comes the blend into blue. The neck comes last. The first version came out tight. The pattern on the website is a looser one, tried on after round 25.
+**Where it is now (27 December):** round 50 is done, with 17 rounds of blue after the blend. The body now waits on yarn. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). Next come both sleeves. The hem, the cuffs and the neck come last, when the scale shows how much blue is left. The first version came out tight. The pattern on the website is a looser one, tried on after round 25.
 
 ## How it came about
 
@@ -55,7 +55,7 @@ python3 calculations/raglan_calc.py
 python3 calculations/ball_plan.py
 ```
 
-About a third of the beige and a fifth of the blue should be left over.
+That plan counted on 1.1 cm a round, as in the swatch. On the sweater a round came out at about 0.95 cm, so it takes more rounds to reach the same length, and nearly all of the blue. The pattern on the website counts with the lower rounds. It weighs the blue before the sleeves and again before the hem, so the ribbing never has to compete with the length of the sleeves.
 
 ### 7. The armpit
 

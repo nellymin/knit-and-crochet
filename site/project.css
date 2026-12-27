@@ -17,3 +17,5 @@
 /* the first photo is wide; the columns follow the photos' shapes, so all three are equally high */
 #tries{grid-column:1/-1;display:grid;grid-template-columns:2.15fr 1.5fr 1.5fr;gap:12px}#photos #tries img{height:auto;aspect-ratio:auto}
 @media(max-width:700px){#tries{grid-template-columns:1fr 1fr}#tries figure:first-child{grid-column:1/-1}}
+.half{grid-column:span 2}#photos .half img{height:180px}
+@media(max-width:700px){#photos .mine img{height:auto}.half{grid-column:auto}}

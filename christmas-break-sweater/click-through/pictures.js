@@ -97,7 +97,7 @@ const PIC = (() => {
       o += [1, 0].map(r => xs.map(x => bump(x, 196 + r * 44, c)).join('')).join('') + cable('M168 130H640') + xs.map(x => loop(x, 130, c)).join('');
       o += `<path d="M150 262H650V300H150Z" fill="#fff"/>` + needle(130, 690, 330) + [1, 0].map(r => xs.map(x => vee(x, 392 + r * 48, c)).join('')).join('') + xs.map(x => loop(x, 330, c)).join('');
       o += `<g transform="translate(742 436) rotate(-14)">${needle(34, -72, 0)}</g>`;
-      return [610, text(400, 36, `Back ${n} stitches rest on the cable`) + o + text(400, 560, `Front ${n} stitches: knit these now`, { c: BLUE }) + text(400, 598, 'Knit them with the free tip on the right.', { small: 1 })];
+      return [610, text(400, 36, 'Back stitches rest on the cable') + o + text(400, 560, 'Front stitches: knit these now', { c: BLUE }) + text(400, 598, 'Knit them with the free tip on the right.', { small: 1 })];
     },
     balls: () => {
       const pair = (x, y, head, note, a, b) => text(x, y, head) + text(x, y + 38, note, { small: 1 }) + ball(x - 58, y + 100, ...a) + ball(x + 58, y + 100, ...b) + text(x, y + 111, '+');

@@ -5,14 +5,14 @@ const esc = t => String(t).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;'
 const ALT = { caston: 'Stitches cast on a needle', make1: 'How to make one', thumb: 'How to make a thumb loop', marker: 'What to do at each marker', join: 'How new stitches close the front of the neck', split: 'The sleeves wait on scrap yarn, the body stays on the needle', neckrib: 'Where to pick up the loops', neck: 'Pick up loops all around the neck', rib: 'A knit stitch looks like a V, a purl stitch like a bump', magic: 'Magic loop: half of the stitches in front, half behind', magicneck: 'Magic loop at the neck', bindoff: 'Binding off closes the edge', balls: 'Which two balls to hold', measure: 'Where to measure', yarn: 'The beige and blue mohair', swatch: 'Nelly’s swatch, with the mixed rows in the middle', gap: 'Measure from the edge of the knitting to 2 cm below the armpit' };
 
 // ---------- saved state, kept in this browser
-const fresh = () => ({ v: 1, at: 0, cur: 'p0', m: { ...NELLY }, ch: {}, notes: {}, t: [], last: null });
+const fresh = () => ({ v: 1, order: 3, at: 0, cur: 'p0', m: { ...NELLY }, ch: {}, notes: {}, t: [], last: null });
 let st = fresh(), S = [], C = {}, view = null, drawn = null, sig = '', canStore = true;
 const okState = o => o && typeof o === 'object' && o.v === 1 && typeof o.cur === 'string';
 const clean = o => ({ ...fresh(), ...JSON.parse(JSON.stringify(o)) });
 const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ st })); canStore = true; } catch { canStore = false; } try { history.replaceState(null, '', '#' + placeCode()); } catch {} };
 const LET = { rib6: 'r', plain: 'p', rib3: 's' }, TEL = { r: 'rib6', p: 'plain', s: 'rib3' };
 const FITC = { close: 'c', loose: 'l', extra: 'x' }, sizeCode = m => [m.around, m.arm, m.loop, m.reach, m.length, m.wide || 0, m.st, m.rows, FITC[m.fit]].join('_');
-const placeCode = () => [st.cur, C.top, C.mix, C.body, LET[C.hem], C.full ? 'f' : 'n', C.sleeve, C.neck === 'rib' ? 'r' : 'g'].join('-').replace(/^(s\d)-/, '$1+') + '~' + sizeCode(st.m);
+const placeCode = () => [st.cur, C.top, C.mix, C.body, LET[C.hem], C.full ? 'f' : 'n', C.sleeve, C.neck === 'rib' ? 'r' : 'g', ...(C.extra ? [C.extra] : [])].join('-').replace(/^(s\d)-/, '$1+') + '~' + sizeCode(st.m);
 function readSize(t) {
   const a = String(t).split('_'), fit = Object.keys(FITC).find(k => FITC[k] === a[8]), n = a.slice(0, 8).map(Number);
   if (a.length !== 9 || !fit || n.some(x => !isFinite(x))) return null;
@@ -20,9 +20,9 @@ function readSize(t) {
   return plan(m).err ? null : m;
 }
 function readCode(t) {
-  const [p, z] = decodeURIComponent(String(t).trim().toLowerCase().replace(/^#/, '')).split('~'), m = z && readSize(z), q = p.match(/^([a-z0-9]+(?:\+[a-z0-9]+)?)-(\d+)-(\d)-(\d+)-([rps])-([fn])-(\d+)-([gr])$/);
+  const [p, z] = decodeURIComponent(String(t).trim().toLowerCase().replace(/^#/, '')).split('~'), m = z && readSize(z), q = p.match(/^([a-z0-9]+(?:\+[a-z0-9]+)?)-(\d+)-(\d)-(\d+)-([rps])-([fn])-(\d+)-([gr])(?:-([1-3]))?$/);
   if (!m || !q) return null;
-  const cur = q[1].replace('+', '-'), ch = { top: +q[2], mix: +q[3], body: +q[4], hem: TEL[q[5]], full: q[6] === 'f', sleeve: +q[7], neck: q[8] === 'r' ? 'rib' : 'flat' };
+  const cur = q[1].replace('+', '-'), ch = { top: +q[2], mix: +q[3], body: +q[4], hem: TEL[q[5]], full: q[6] === 'f', sleeve: +q[7], neck: q[8] === 'r' ? 'rib' : 'flat', ...(q[9] ? { extra: +q[9] } : {}) };
   return build({ m, ...ch }).some(s => s.id === cur) || cur === 'fin' ? { cur, m, ch } : null;
 }
 
@@ -33,7 +33,7 @@ function rebuild() {
   S = build(C);
   if (idx(st.cur) < 0) { // the row no longer exists after a changed choice: go to the choice that follows it
     const m = st.cur.match(/^(y|b|s1-|s2-)(\d+)$/), late = m && m[1] === 'b' && +m[2] > C.top + 1 + C.mix;
-    st.cur = m ? { y: 'b' + (C.top + 1), b: late ? 'c2' : 'b' + (C.top + 1), 's1-': 'c5', 's2-': 's2-g' }[m[1]] : /^h\d/.test(st.cur) ? 'h99' : /^k\d|^n2/.test(st.cur) ? 'n3' : S[0].id;
+    st.cur = m ? { y: 'b' + (C.top + 1), b: late ? ('extra' in st.ch ? 'hu' : 'c2') : 'b' + (C.top + 1), 's1-': 'c5', 's2-': 's2-p' }[m[1]] : /^h\d/.test(st.cur) ? 'h99' : /^k\d|^n2/.test(st.cur) ? 'n3' : S[0].id;
   }
   document.querySelectorAll('[data-f=mix]').forEach(e => { e.textContent = C.top + 2; });
 }
@@ -51,7 +51,7 @@ function yarnRow(s) {
   return o + `<span class="nn${s.needle === 9 ? ' nine' : ''}">${s.needle} mm</span></div>`;
 }
 function sweater(i) { // before a visitor's first row, Nelly's size shows Nelly's sweater
-  const k = JSON.stringify([C.m, C.top, C.mix, C.body, C.hem, C.full, C.sleeve, C.neck]);
+  const k = JSON.stringify([C.m, C.top, C.mix, C.body, C.extra, C.hem, C.full, C.sleeve, C.neck]);
   if (k !== sig) { sig = k; drawn = SW.draw(S, C); }
   const hers = wipAt() >= 0 && at() < idx('y0') && i < idx('y0'), t = hers ? `Nelly’s sweater, round ${WIP.round} (${WIP.day})` : '';
   SW.fill($('sw'), drawn, S, hers ? wipAt() + 1 : i);
@@ -81,7 +81,7 @@ function sizeStep() {
   for (const [k, n, name, hint] of MS) { o += field(k, `<i>${n}</i>`, name, hint, 'cm', off); if (k === 'loop') o += `<div class="mz tip"><b>Don’t skip number 3</b>Nelly’s first top part was planned without it. At round 21 it was tight and only just reached the armpit. If you have broad or muscular shoulders, this number matters most.</div>`; }
   o += `</div><p class="hd">How should it fit?</p><div class="fit">${Object.keys(FITN).map(k => `<button data-fit="${k}" aria-pressed="${st.m.fit === k}"${off}>${FITN[k]}</button>`).join('')}</div>`;
   const odd = st.m.wide || st.m.st !== NELLY.st || st.m.rows !== NELLY.rows;
-  o += `<details${odd ? ' open' : ''}><summary>Your swatch, and wider hips or belly</summary><p>On 12 mm needles with two strands, Nelly gets 7 stitches and 9 rows in 10 cm. If your swatch is different, type yours.</p>${field('st', '<span></span>', 'Stitches in 10 cm', 'Count across, over 10 cm', '', off)}${field('rows', '<span></span>', 'Rows in 10 cm', 'Count down one column of V stitches', '', off)}${field('wide', '<span></span>', 'Widest part of your body', 'Only if your chest, belly or hips are wider than number 1', 'cm', off)}</details>`;
+  o += `<details${odd ? ' open' : ''}><summary>Your swatch, and wider hips or belly</summary><p>On 12 mm needles with two strands, Nelly gets 7 stitches and 9 rows in 10 cm. If your swatch is different, type yours. In the sweater the rounds came out lower than in the swatch, about 0.95 cm each. The lengths already allow for that.</p>${field('st', '<span></span>', 'Stitches in 10 cm', 'Count across, over 10 cm', '', off)}${field('rows', '<span></span>', 'Rows in 10 cm', 'Count down one column of V stitches', '', off)}${field('wide', '<span></span>', 'Widest part of your body', 'Only if your chest, belly or hips are wider than number 1', 'cm', off)}</details>`;
   return o + `<div id="res">${outcome(st.m)}</div><p class="after">The sizes are calculated. Nobody has finished a sweater with them yet, so you try it on before the sleeves come off. Your numbers stay in this browser.</p>` + (S[at() + 1] && !lock ? `<p class="nx">Next: <b>${nextOf(1)}</b></p>` : '');
 }
 const nextOf = i => { const s = S[i]; if (!s) return ''; return s.kind === 'row' ? `${esc(s.title)}${s.short ? ', ' + s.short : ''}` : esc(s.title); };
@@ -127,10 +127,10 @@ function body(i) {
 const plainRow = s => s && s.kind === 'row' && s.lead === 'Knit every stitch.' && !s.sw && !s.steps;
 const run = i => { let n = 0; while (plainRow(S[i + n]) && S[i + n].part === S[i].part) n++; return n; };
 function numSay(s, v) {
-  const n = k => `${k} round${k > 1 ? 's' : ''}`, d = v - (s.key === 'top' ? C.Z.try : s.key === 'body' ? C.Z.body0 : C.Z.sleeve0);
+  const n = k => `${k} round${k > 1 ? 's' : ''}`, d = v - (s.key === 'top' ? C.Z.try : s.key === 'body' ? C.Z.body0 : Math.max(C.Z.sleeve0 - 4, C.minSleeve));
   if (s.key === 'top') return d ? `${d} more plain round${d > 1 ? 's' : ''}, for about ${cm(d, C.Z)} cm.` : 'No more rounds. It is deep enough now.';
   const each = s.key === 'sleeve' ? ' on each sleeve' : '';
-  return !d ? 'As planned. You are there now.' : d > 0 ? `${d} more round${d > 1 ? 's' : ''}${each}.` : `Undo ${n(-d)}, back to round ${v}.`;
+  return !d ? 'You are there now.' : d > 0 ? `${d} more round${d > 1 ? 's' : ''}${each}.` : `Undo ${n(-d)}, back to round ${v}.`;
 }
 
 let shown = null;
@@ -254,7 +254,9 @@ try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && okState(o.st)) s
 if (!canStore || !st.at) { const h = readCode(location.hash); if (h) { st.cur = h.cur; st.m = h.m; st.ch = h.ch; } }
 // the neck used to come before the body. Whoever stopped there goes on with the round after it
 if (st.v === 1 && st.at && !st.order && /^(k\d|n\d|t2)$/.test(st.cur)) st.cur = 'b' + (settle({ m: st.m, ...st.ch }).top + 1);
-st.order = 2;
+// the hem and cuffs used to come before the second sleeve; now both sleeves come first, and all ribbing after them
+if (st.v === 1 && st.at && !(st.order >= 3)) { if (/^(c3|h\d+)$/.test(st.cur)) st.cur = 'bp'; else if (/^s1-(g|x|c\d)$/.test(st.cur)) st.cur = 's1-p'; }
+st.order = 3;
 if (!st.m || plan(st.m).err) st.m = { ...NELLY };
 rebuild(); if (location.hash === '#nelly' && wipAt() >= 0 && wipAt() !== at()) view = wipAt(); // the link to Nelly's own round
 render(true); local(); wake();

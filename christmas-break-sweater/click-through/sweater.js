@@ -4,7 +4,7 @@ const SW = (() => {
   const f = n => n.toFixed(2), lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const d = [.643, .766], q = [.766, -.643]; // along the sleeve and across it
   function measure(c) { // the size: stitch width and row height, neck corner, underarm, width of the sleeve lying flat
-    Z = c.Z; TOP = c.top; w = 1 / Z.g; h = 1 / Z.q; T0 = [Z.b0 / 2 * w - 2.1, -2.6]; U = [Z.body / 4 * w, TOP * h + .27]; SWD = Z.arm / 2 * w; SO = [U[0] + q[0] * SWD, U[1] + q[1] * SWD];
+    Z = c.Z; TOP = c.top; w = 1 / Z.g; h = 1 / Z.k; T0 = [Z.b0 / 2 * w - 2.1, -2.6]; U = [Z.body / 4 * w, TOP * h + .27]; SWD = Z.arm / 2 * w; SO = [U[0] + q[0] * SWD, U[1] + q[1] * SWD];
   }
   const bez = t => { const u = 1 - t, C = [SO[0] * .745, -2.2]; return [u * u * T0[0] + 2 * u * t * C[0] + t * t * SO[0], u * u * T0[1] + 2 * u * t * C[1] + t * t * SO[1]]; };
   const line = (a, b) => t => lerp(a, b, t);
@@ -44,7 +44,7 @@ const SW = (() => {
       const m = s.id.match(/^y(\d+)$/), b = s.id.match(/^b(\d+)$/), hm = s.id.match(/^h(\d+)$/), sv = s.id.match(/^s([12])-(.+)$/);
       if (m && +m[1]) { const r = +m[1], n = Z.at(r).b, sn = Z.at(r).s / 2, A = sl(r - 1), B = sl(r); put(s.id, row(FL(r - 1), FL(r), n, 'bb') + row(A, B, sn, 'bb') + row(mir(A), mir(B), sn, 'bb'), [FL(r), B, mir(B)]); }
       if (b) { const r = +b[1]; put(s.id, row(BL(r - 1), BL(r), Z.body / 2, s.yarn), [BL(r)]); }
-      if (hm && +hm[1] < 99) { const r = c.body + +hm[1]; put(s.id, row(BL(r - 1), BL(r), Z.body / 2, 'bl', s.hem === 'rib' ? i => i % 2 : null), [BL(r)]); }
+      if (hm && +hm[1] < 99) { const r = c.body + c.extra + +hm[1]; put(s.id, row(BL(r - 1), BL(r), Z.body / 2, 'bl', s.hem === 'rib' ? i => i % 2 : null), [BL(r)]); }
       if (sv) {
         const side = sv[1] === '1' ? L => L : mir, mid = SWD / 2, at = (len, half) => line([U[0] + d[0] * len + q[0] * (mid - half), U[1] + d[1] * len + q[1] * (mid - half)], [U[0] + d[0] * len + q[0] * (mid + half), U[1] + d[1] * len + q[1] * (mid + half)]);
         const wd = r => WD(r, c), len = r => (r - TOP) * h, e = len(c.sleeve), x = sv[2];
@@ -63,7 +63,7 @@ const SW = (() => {
     arm.push([e + 1.6, cw], [e + 9.6, cw - .5]);
     for (const [l, k] of arm) pts.push(a2(l, SWD / 2 + k));
     for (const [l, k] of arm.slice().reverse()) pts.push(a2(l, SWD / 2 - k));
-    pts.push([U[0], U[1] + .3]); const by2 = by(c.body + HEMS[c.hem]); pts.push([U[0], by2]);
+    pts.push([U[0], U[1] + .3]); const by2 = by(c.body + c.extra + HEMS[c.hem]); pts.push([U[0], by2]);
     const all = pts.concat(pts.slice().reverse().map(p => [-p[0], p[1]])), out = 'M' + all.map(p => f(p[0]) + ' ' + f(p[1])).join('L').replace(`L${f(-U[0])} ` + f(by2), `Q0 ${f(by2 + 2.2)} ${f(-U[0])} ` + f(by2)) + 'Q0 -1 ' + f(T0[0]) + ' ' + T0[1] + 'Z';
     const wideX = Math.max(...pts.map(p => p[0])) + 3, y2 = Math.max(by2, a2(e + 9.6, 5)[1]);
     const hole = 'M-9.5 -2.6A10 6.6 0 1 0 9.5 -2.6Q0 -1 -9.5 -2.6Z';
@@ -79,7 +79,7 @@ const SW = (() => {
     if (el.D !== D) { el.D = D; el.setAttribute('viewBox', D.vb.join(' ')); el.innerHTML = D.svg; }
     const on = new Set(S.slice(0, i).map(s => s.id));
     el.querySelectorAll('.r').forEach(g => g.classList.toggle('on', on.has(g.dataset.r)));
-    let L = null; for (let j = i - 1; j >= 0 && !L; j--) { const s = S[j]; if (s.part === 'neck') continue; if (/^y[1-5]$/.test(s.id)) break; if (/^s\d-x|^h99/.test(s.id)) break; L = D.edge[s.id]; }
+    let L = null; for (let j = i - 1; j >= 0 && !L; j--) { const s = S[j]; if (s.part === 'neck') continue; if (/^y[1-5]$/.test(s.id)) break; if (/^s\d-[xp]$|^h99|^bp/.test(s.id)) break; L = D.edge[s.id]; }
     el.querySelector('#ndl').innerHTML = (L || []).map(q => `<path class="nd" d="${pathOf(q)}"/>`).join('');
   }
   return { draw, fill };
