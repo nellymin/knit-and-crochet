@@ -53,7 +53,7 @@ function yarnRow(s) {
 function sweater(i) { // before a visitor's first row, Nelly's size shows Nelly's sweater
   const k = JSON.stringify([C.m, C.top, C.mix, C.body, C.extra, C.hem, C.full, C.sleeve, C.neck]);
   if (k !== sig) { sig = k; drawn = SW.draw(S, C); }
-  const hers = wipAt() >= 0 && at() < idx('y0') && i < idx('y0'), t = hers ? `Nelly’s sweater, round ${WIP.round} (${WIP.day})` : '';
+  const hers = wipAt() >= 0 && at() < idx('y0') && i < idx('y0'), t = hers ? `Nelly’s sweater, ${WIP.at} (${WIP.day})` : '';
   SW.fill($('sw'), drawn, S, hers ? wipAt() + 1 : i);
   $('sw').setAttribute('aria-label', t || 'Your sweater so far'); $('cap').textContent = t; $('cap').hidden = !t;
 }
@@ -76,7 +76,7 @@ function sizeStep() {
   const lock = at() > idx('y0') || isDone(), off = lock ? ' disabled' : '', mine = !isNelly(st.m);
   let o = `<h2 class="q">${mine ? 'Your measurements' : 'Nelly’s measurements'}</h2>`;
   if (!lock) o += `<div class="who"><button data-w="nelly" aria-pressed="${!mine}">Nelly’s</button><button data-w="mine" aria-pressed="${mine}">Mine</button></div>`;
-  if (wipAt() >= 0) o += `<p class="her">Nelly has finished round ${WIP.round} (${WIP.day}). <button data-her>Look at that round</button></p>`;
+  if (wipAt() >= 0) o += `<p class="her">Nelly has finished ${WIP.at} (${WIP.day}). <button data-her>Look at that round</button></p>`;
   o += `<p class="lead">${lock ? 'You are already knitting this size, so it is locked. To change it, start again from the beginning, under Help.' : mine ? 'The whole pattern now follows these numbers.' : 'This is the size Nelly is knitting. Type over any number, and the whole pattern changes to fit you.'}</p>` + pic('measure') + '<div class="ms">';
   for (const [k, n, name, hint] of MS) { o += field(k, `<i>${n}</i>`, name, hint, 'cm', off); if (k === 'loop') o += `<div class="mz tip"><b>Don’t skip number 3</b>Nelly’s first top part was planned without it. At round 21 it was tight and only just reached the armpit. If you have broad or muscular shoulders, this number matters most.</div>`; }
   o += `</div><p class="hd">How should it fit?</p><div class="fit">${Object.keys(FITN).map(k => `<button data-fit="${k}" aria-pressed="${st.m.fit === k}"${off}>${FITN[k]}</button>`).join('')}</div>`;

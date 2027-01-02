@@ -9,9 +9,9 @@
 <meta property="og:image" content="https://nellymin.github.io/knit-and-crochet/site/cover.jpg">
 <link rel="icon" href="../site/icon.png">
 <!-- raise v after a change to a style or script, so browsers don’t mix old and new files -->
-<link rel="stylesheet" href="../site/site.css?v=11">
-<link rel="stylesheet" href="../site/project.css?v=11">
-<link rel="stylesheet" href="click-through/sweater.css?v=11">
+<link rel="stylesheet" href="../site/site.css?v=13">
+<link rel="stylesheet" href="../site/project.css?v=13">
+<link rel="stylesheet" href="click-through/sweater.css?v=13">
 </head>
 <body>
 <div class="wrap">
@@ -35,9 +35,11 @@
 <figure><img src="photos/round-50-needle.jpg" width="1000" height="1000" alt="The body on the needle, blue at the edge, with the blend and the beige below"><figcaption>On the needle</figcaption></figure>
 <figure><img src="photos/round-50-blend.jpg" width="1000" height="1000" alt="Close-up of the blend from beige to blue, with a hand holding the needle"><figcaption>The blend</figcaption></figure>
 <div id="tries">
-<figure><img src="photos/round-21-front.jpg" width="784" height="364" alt="The beige top part tried on after round 21, from the front"><figcaption>Trying it on, round 21</figcaption></figure>
-<figure><img src="photos/round-25-side.jpg" width="1035" height="690" alt="The longer top part tried on after round 25, turned to the side"><figcaption>Round 25</figcaption></figure>
-<figure><img src="photos/round-28-front.jpg" width="1080" height="720" alt="The top part tried on after round 28, with the body joined under the arms"><figcaption>Round 28, body joined</figcaption></figure>
+<figure><img src="photos/round-21-front.jpg" width="1200" height="1000" alt="The beige top part tried on after round 21, from the front"><figcaption>Round 21</figcaption></figure>
+<figure><img src="photos/round-25-side.jpg" width="1200" height="1000" alt="The longer top part tried on after round 25, from the front"><figcaption>Round 25</figcaption></figure>
+<figure><img src="photos/round-28-front.jpg" width="1200" height="1000" alt="The top part tried on after round 28, with the body joined under the arms"><figcaption>Round 28, body joined</figcaption></figure>
+<figure><img src="photos/round-50-front.jpg" width="1200" height="1000" alt="The sweater tried on after round 50, without sleeves, beige at the top and blue at the bottom"><figcaption>Round 50, before the sleeves</figcaption></figure>
+<figure><img src="photos/sleeve-1-front.jpg" width="1200" height="1000" alt="The sweater tried on with one long sleeve, which goes from beige to blue like the body"><figcaption>First sleeve</figcaption></figure>
 </div>
 <figure class="half"><img src="photos/yarn.jpg" width="1200" height="1500" alt="A beige and a blue ball of fluffy mohair yarn"><figcaption>The yarn</figcaption></figure>
 <figure class="half"><img src="photos/swatch.jpg" width="1200" height="1500" alt="Knitted swatch that goes from beige through a mix to blue, with a measuring tape"><figcaption>My swatch</figcaption></figure>
@@ -74,20 +76,20 @@
 </main>
 </div>
 
-<script src="progress.js?v=11"></script>
-<script src="click-through/size.js?v=11"></script>
-<script src="click-through/steps.js?v=11"></script>
-<script src="click-through/sweater.js?v=11"></script>
+<script src="progress.js?v=13"></script>
+<script src="click-through/size.js?v=13"></script>
+<script src="click-through/steps.js?v=13"></script>
+<script src="click-through/sweater.js?v=13"></script>
 <script>
 // addresses from when the pattern was on this page
 if (/^#(pattern$|nelly$|[a-z0-9+]+-\d)/.test(location.hash)) location.replace('click-through/' + (location.hash === '#pattern' ? '' : location.hash));
 if (typeof PROGRESS !== 'undefined') {
-  document.getElementById('now').innerHTML = `<a href="click-through/#nelly">Round ${PROGRESS.round}</a> is done (${PROGRESS.day}). ${PROGRESS.next}`;
+  document.getElementById('now').innerHTML = `<a href="click-through/#nelly">${PROGRESS.at[0].toUpperCase() + PROGRESS.at.slice(1)}</a> is done (${PROGRESS.day}). ${PROGRESS.next}`;
   // my sweater so far: the photo if there is one, otherwise the drawing filled in to my round
   const fig = document.getElementById('mine'), C = settle({ m: { ...NELLY } }), S = build(C), i = S.findIndex(s => s.id === PROGRESS.step);
   if (PROGRESS.photo) fig.firstElementChild.innerHTML = `<img src="photos/${PROGRESS.photo}" alt="${PROGRESS.photoAlt}">`;
   else if (i >= 0) SW.fill(fig.querySelector('svg'), SW.draw(S, C), S, i + 1);
-  fig.lastElementChild.textContent = `Mine, round ${PROGRESS.round}`; fig.hidden = !PROGRESS.photo && i < 0;
+  fig.lastElementChild.textContent = `Mine, ${PROGRESS.day}`; fig.hidden = !PROGRESS.photo && i < 0;
 }
 </script>
 </body>

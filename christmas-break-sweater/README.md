@@ -8,7 +8,7 @@ A roomy raglan with a round neck, knitted in one piece from the neck down. It is
 
 The [website](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/) has the pattern row by row in your own size, the materials and the moodboard. The [written pattern](pattern.md) is the first version, in one size, and came out tight.
 
-**Where it is now (27 December):** round 50 is done, with 17 rounds of blue after the blend. The body now waits on yarn. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). Next come both sleeves. The hem, the cuffs and the neck come last, when the scale shows how much blue is left. The first version came out tight. The pattern on the website is a looser one, tried on after round 25.
+**Where it is now (2 January):** the body is done to round 50 and waits on yarn. The first sleeve has 18 rounds of blue, the second 17. [See that round in the pattern](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/click-through/#nelly). The cuffs, the hem and the neck come last, when the scale shows how much blue is left. The first version came out tight. The pattern on the website is a looser one, tried on after round 25.
 
 ## How it came about
 

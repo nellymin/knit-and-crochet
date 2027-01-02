@@ -4,7 +4,7 @@
 
 <h3 align="center"><a href="https://nellymin.github.io/knit-and-crochet/">Open the website</a></h3>
 
-- **[Christmas Break Sweater](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)**: what I’m knitting now. Round 50 is done (27 December). [How it came about](christmas-break-sweater/README.md)
+- **[Christmas Break Sweater](https://nellymin.github.io/knit-and-crochet/christmas-break-sweater/)**: what I’m knitting now. Both sleeves are on, before the cuffs (2 January). [How it came about](christmas-break-sweater/README.md)
 - **[Asymmetric scarf](https://nellymin.github.io/knit-and-crochet/asymmetric-scarf/)**: a pattern for a friend to knit. It hasn’t been knitted yet.
 
 <details>
