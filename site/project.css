@@ -19,3 +19,8 @@
 @media(max-width:700px){#tries{grid-template-columns:1fr 1fr}#tries figure:first-child{grid-column:1/-1}}
 .half{grid-column:span 2}#photos .half img{height:180px}
 @media(max-width:700px){#photos .mine img{height:auto}.half{grid-column:auto}}
+#materials small{display:block;margin-top:4px}
+/* a knitted project that only exists as a 3D picture so far */
+.render div{display:grid;grid-template-columns:1fr 1.42fr;gap:16px}.render img{width:100%;height:auto}
+@media(max-width:700px){.render div{gap:12px}}
+.change{max-width:420px;margin:16px 0}.change img{width:100%;height:auto}

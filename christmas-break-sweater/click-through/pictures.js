@@ -29,12 +29,34 @@ const PIC = (() => {
     make1: () => {
       const L = [40, 100, 160], R = [640, 700, 760], N = y => needle(0, 400, y), M = y => needle(800, 560, y);
       const front = y => `M325 ${y - 34}C385 ${y - 34} 372 ${y + 64} 450 ${y + 68}S570 ${y + 66} 622 ${y + 64}`, rear = y => `M178 ${y + 64}C262 ${y + 74} 262 ${y - 34} 327 ${y - 34}`, B = 'stroke-linecap="butt"';
-      const up = (y, c, behind) => (behind ? yarn(rear(y), c, 17, B) : yarn(front(y), c, 17, B)) + N(y) + M(y) + (behind ? yarn(front(y), c, 17, B) : yarn(rear(y), c, 17, B)) + held(L, y, BEIGE) + held(R, y, BEIGE);
+      const top = (x, y, c) => line(`M${x - 4} ${y}h8`, c, 17, B); // covers the seam where the two halves meet
+      const up = (y, c, behind) => (behind ? yarn(rear(y), c, 17, B) : yarn(front(y), c, 17, B)) + N(y) + M(y) + (behind ? yarn(front(y), c, 17, B) : yarn(rear(y), c, 17, B)) + top(326, y - 34, c) + held(L, y, BEIGE) + held(R, y, BEIGE);
+      const half = y => arrow(262, y + 38, true, 66) + text(262, y + 142, 'knit this half', { c: BLUE });
       let o = text(0, 34, 'Find the strand between the needles', { a: 'start' }) + text(0, 74, 'It runs from the last stitch to the next one.', { a: 'start', small: 1 });
       o += yarn('M178 224Q400 246 622 224', BEIGE) + needle(0, 240, 160) + needle(800, 560, 160) + held(L, 160, BEIGE) + held(R, 160, BEIGE) + arrow(400, 212, false, 70);
-      o += text(0, 344, 'L: make one left', { a: 'start' }) + text(0, 384, 'Lift it from front to back. Knit it through the back.', { a: 'start', small: 1 }) + up(470, BLUE, true);
-      o += text(0, 654, 'R: make one right', { a: 'start' }) + text(0, 694, 'Lift it from back to front. Knit it as usual.', { a: 'start', small: 1 }) + up(780, RED, false);
-      return [890, o];
+      o += text(0, 344, 'L: make one left', { a: 'start' }) + text(0, 384, 'Lift it from front to back. Knit the half behind the needle.', { a: 'start', small: 1 }) + up(470, BLUE, true) + half(470);
+      o += text(0, 694, 'R: make one right', { a: 'start' }) + text(0, 734, 'Lift it from back to front. Knit the half in front.', { a: 'start', small: 1 }) + up(820, RED, false) + half(820);
+      // the loop that is left after knitting each half: crossed at the bottom, or open
+      const y = 1236, C = 'stroke-linecap="butt"', X = [190, 610], end = x => needle(x - 150, x + 150, y);
+      const tip = x => yarn(`M${x} ${y + 112}h.1`, BEIGE), legs = (x, d1, d2) => tip(x - 170) + tip(x + 170) + yarn(d1, BEIGE, 17, C) + end(x) + yarn(d2, BEIGE, 17, C) + top(x, y - 62, BEIGE), [a, b] = X;
+      o += text(0, 1044, 'The strand has to twist', { a: 'start' }) + text(0, 1084, 'It is always the left half, and it feels tight.', { a: 'start', small: 1 });
+      o += legs(a, `M${a - 170} ${y + 112}C${a - 60} ${y + 112} ${a + 50} ${y + 70} ${a + 50} ${y}C${a + 50} ${y - 36} ${a + 28} ${y - 62} ${a - 1} ${y - 62}`, `M${a + 1} ${y - 62}C${a - 28} ${y - 62} ${a - 50} ${y - 36} ${a - 50} ${y}C${a - 50} ${y + 70} ${a + 60} ${y + 112} ${a + 170} ${y + 112}`);
+      o += legs(b, `M${b + 170} ${y + 112}H${b + 66}C${b + 16} ${y + 112} ${b + 50} ${y + 40} ${b + 50} ${y}C${b + 50} ${y - 36} ${b + 28} ${y - 62} ${b - 1} ${y - 62}`, `M${b + 1} ${y - 62}C${b - 28} ${y - 62} ${b - 50} ${y - 36} ${b - 50} ${y}C${b - 50} ${y + 40} ${b - 16} ${y + 112} ${b - 66} ${y + 112}H${b - 170}`);
+      o += text(a, y + 172, 'Twisted') + text(a, y + 210, 'crossed, so it closes', { small: 1 }) + text(b, y + 172, 'Not twisted') + text(b, y + 210, 'open, so it leaves a hole', { small: 1 });
+      return [1460, o];
+    },
+    lace: () => {
+      const L = [70, 130, 190, 250], R = [550, 610, 670, 730], rows = [0, 1, 2, 3, 4, 5, 6];
+      const part = (y, near, hole) => { // near = how far the two sides moved together, hole = half the width of a hole
+        const l = near, r = -near, at = k => y + k * 48; let o = rows.map(k => L.map(x => bump(x + l, at(k), BEIGE)).join('') + R.map(x => bump(x + r, at(k), BEIGE)).join('')).join('');
+        for (const k of [1, 3, 5]) o += `<ellipse cx="400" cy="${at(k) + 18}" rx="${hole}" ry="${hole * 1.05}" fill="${INK}"/>`;
+        const P = [5, 3, 1].flatMap(k => [[250 + l, at(k + 1) + 2], [550 + r, at(k) + 2]]);
+        o += yarn(`M${160 + l} ${y + 350}Q${200 + l} ${at(6) + 14} ${P.map(p => p.join(' ')).join('L')}Q${610 + r} ${y + 20} ${640 + r} ${y - 34}`, BLUE, 8, 'stroke-linejoin="round"');
+        return o + [5, 3, 1].map(k => bump(250 + l, at(k + 1), BEIGE) + bump(550 + r, at(k), BEIGE)).join('');
+      };
+      let o = step(28, 1, 'Under a left bump, then a right bump', 'Start at the lowest hole. This is the inside.') + part(136, 60, 26);
+      o += step(560, 2, 'Pull gently, every 2 or 3 holes', 'Until they look like the stitches around them.') + part(668, 104, 7);
+      return [1030, o];
     },
     thumb: () => {
       const back = y => yarn(`M128 ${y + 92}C130 ${y + 128} 222 ${y + 132} 262 ${y + 112}C300 ${y + 92} 308 ${y + 40} 326 ${y - 4}`, BEIGE);

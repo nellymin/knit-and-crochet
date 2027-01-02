@@ -149,7 +149,7 @@ This pair lies flatter than knitting front and back, because it leaves no bump. 
 
 1. Make one left: put the left tip under the strand from front to back, and knit it through the back.
 2. Make one right: put the left tip under the strand from back to front, and knit it through the front.
-3. It should feel a little tight, because the strand twists closed. If you see a hole under the new stitch, you knitted the other half of the loop. Undo it and try the other half.
+3. **The strand has to twist, or it leaves a hole.** It is always the left half of the loop, and it feels a little tight. Check each new stitch right away. If you see a hole under the new stitch, you knitted the other half of the loop. Undo it and try the other half.
 
 ![How to make one left and make one right](pattern-pictures/make-one.png)
 
