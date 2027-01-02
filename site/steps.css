@@ -12,6 +12,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #main .say{margin-top:12px;font-size:20px;line-height:1.45;text-wrap:pretty}
 #main p.text{margin-top:16px;text-wrap:pretty}
 #main .note{margin-top:16px;color:var(--soft);text-wrap:pretty}
+#main .check,#main .warn{margin-top:16px;text-wrap:pretty}#main .warn b{color:var(--red)}
 #main .left{color:var(--soft);font-size:15px;margin-top:4px}
 #main ul,#main ol{margin-top:16px;padding-left:22px}#main li{padding:4px 0}
 #main figure{margin-top:24px}#main figure svg,#main figure img{display:block;width:100%;max-width:440px;height:auto}

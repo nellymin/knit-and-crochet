@@ -1,7 +1,8 @@
 // The step-by-step pattern for any pattern: one step or row at a time, and the place is kept in this browser.
 // The pattern itself is the PATTERN object in the project's own click-through/pattern.js:
 //   { id, name, parts: [{ name, steps: [step, ...] }], pics: { key: { svg or src, alt } } }
-// step: { id, title, say, text, list: [], ol: [], pic, note, videos: [[address, words]], button }
+// step: { id, title, say, text, list: [], ol: [], pic, check, warn, note, videos: [[address, words]], button }
+//   check says how to tell it's right, warn names the common mistake and how to fix it. With a cycle they can be lists, one for each row
 //   rows: 12          tap once per row, 12 times. first: 5 starts at Row 5. word: 'Round' instead of 'Row'
 //   until: '120 cm'   as many rows as it takes, with a second button to go on
 //   cycle: [a, b]     what each row says in turn, instead of one say; with as many pictures in pic, each row shows its own. A function (row number) => words also works
@@ -30,6 +31,9 @@
     if (counted(s) && !here && Array.isArray(s.cycle)) o += list('ol', s.cycle); else { const t = says(s, n); if (t) o += `<p class="say">${t}</p>`; }
     if (s.text) o += `<p class="text">${s.text}</p>`;
     o += list('ul', s.list) + list('ol', s.ol) + pics(s, here, n).map(pic).join('');
+    const own = a => Array.isArray(a) ? a[here ? (n - first(s)) % a.length : 0] : a, ok = own(s.check), no = own(s.warn);
+    if (ok) o += `<p class="check"><b>Check:</b> ${ok}</p>`;
+    if (no) o += `<p class="warn"><b>Watch out:</b> ${no}</p>`;
     if (s.note) o += `<p class="note">${s.note}</p>`;
     if (s.videos) o += `<p class="vid">${s.videos.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('<br>')}</p>`;
     return o + (S[i + 1] ? `<p class="next">Next: <b>${S[i + 1].title}</b></p>` : '');

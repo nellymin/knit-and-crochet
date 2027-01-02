@@ -13,9 +13,11 @@
 .intro{margin:12px 0 40px}
 .piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding-bottom:80px}
 .txt{display:grid;gap:24px;justify-items:start}
+.two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}.two img{width:100%;aspect-ratio:6/5;object-fit:cover}
+.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px 40px}.wide .facts{grid-area:1/2/3/3;align-content:start}.wide .btn{grid-area:2/1}
 .big{font-size:36px;line-height:1.2;margin-bottom:32px}
 .piece h2 a{color:inherit;text-decoration:none}.piece h2{margin-bottom:8px}
-@media(max-width:700px){.piece{grid-template-columns:1fr}.txt .btn{width:100%}.intro{margin-bottom:24px}.big{font-size:30px;margin-bottom:24px}}
+@media(max-width:700px){.piece{grid-template-columns:1fr}.two{gap:12px}.wide{display:grid;grid-template:none}.wide .facts,.wide .btn{grid-area:auto}.txt .btn{width:100%}.intro{margin-bottom:24px}.big{font-size:30px;margin-bottom:24px}}
 </style>
 </head>
 <body>
@@ -28,10 +30,13 @@
 <main>
 
 <!-- One <article class="piece"> per project. To add one, copy a block and change the folder, picture and words. -->
-<!-- To change a photo, save the new one over the old file in christmas-break-sweater/photos/. -->
+<!-- The sweater’s photo and date follow christmas-break-sweater/progress.js; what stands here is only for the moment before it loads. -->
 <article class="piece">
-<a href="christmas-break-sweater/"><img src="christmas-break-sweater/photos/yarn.jpg" width="1200" height="1500" alt="A beige and a blue ball of fluffy mohair yarn"></a>
-<div class="txt">
+<div class="two">
+<figure><a href="christmas-break-sweater/"><img src="christmas-break-sweater/pictures/sweater-front.jpg" width="1200" height="1000" alt="The finished sweater on a wooden hanger: beige at the top, a mixed stripe, then blue, with ribbed neck, cuffs and hem"></a><figcaption>Finished, in 3D</figcaption></figure>
+<figure><a href="christmas-break-sweater/"><img id="mine" src="christmas-break-sweater/photos/sleeves-front.jpg" width="1200" height="1000" alt="The sweater tried on with both sleeves, before the cuffs, the hem and the neck"></a><figcaption id="when">Mine, 2 January</figcaption></figure>
+</div>
+<div class="txt wide">
 <div><h2><a href="christmas-break-sweater/">Christmas Break Sweater</a></h2><p>A chunky mohair sweater, beige at the top and blue at the bottom. <span id="now">On the needles now.</span></p></div>
 <dl class="facts">
 <dt>Level</dt><dd>Confident beginner</dd>
@@ -64,7 +69,10 @@
 </div>
 <script src="christmas-break-sweater/progress.js?v=13"></script>
 <script>
-if (typeof PROGRESS !== 'undefined') document.getElementById('now').textContent = `On the needles now: ${PROGRESS.at} is done (${PROGRESS.day}).`;
+if (typeof PROGRESS !== 'undefined') {
+  document.getElementById('now').textContent = `On the needles now: ${PROGRESS.at} is done (${PROGRESS.day}).`;
+  if (PROGRESS.photo) { const i = document.getElementById('mine'); i.src = `christmas-break-sweater/photos/${PROGRESS.photo}`; i.alt = PROGRESS.photoAlt; document.getElementById('when').textContent = `Mine, ${PROGRESS.day}`; }
+}
 </script>
 </body>
 </html>
